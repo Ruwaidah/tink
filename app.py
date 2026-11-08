@@ -5,6 +5,7 @@ from flask import Flask, render_template
 from routes.minesweeper_routes import minesweeper_bp 
 from routes.auth_routes import auth_bp
 from routes.score_routes import score_bp
+from routes.tictactoe_routes import tictactoe_bp
 
 app = Flask(__name__)
 
@@ -19,6 +20,7 @@ with app.app_context():
 app.register_blueprint(minesweeper_bp)
 app.register_blueprint(auth_bp)
 app.register_blueprint(score_bp)
+app.register_blueprint(tictactoe_bp)
 
 @app.route('/')
 def home():

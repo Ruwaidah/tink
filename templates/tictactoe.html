@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Tink - Tic-Tac-Toe{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tictactoe.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="tictactoe-page">
+
+    <div class="game-page-heading">
+
+        <a href="{{ url_for('home') }}" class="mini-tink-logo" title="Tink Home">
+            Tink
+        </a>
+
+        <h1>Tic-Tac-Toe</h1>
+
+    </div>
+
+
+    <div class="tictactoe-container">
+
+        <p id="game-status">
+            Player X's turn
+        </p>
+
+
+        <div class="tictactoe-board" data-move-url="{{ url_for('tictactoe.make_move') }}">
+
+            {% for cell in board %}
+
+            <button class="tictactoe-cell" type="button" data-position="{{ loop.index0 }}">
+                {{ cell }}
+            </button>
+
+            {% endfor %}
+
+        </div>
+
+
+        <button id="reset-button" class="tictactoe-reset-btn" type="button">
+            New Game
+        </button>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/tictactoe.js') }}"></script>
+
+{% endblock %}

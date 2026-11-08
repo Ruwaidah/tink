@@ -97,32 +97,62 @@ def scores():
 
 @score_bp.route('/leaderboard')
 def leaderboard():
-    easy_scores = (
-        db.session.query(Score, User)
-        .join(User, Score.user_id == User.id)
-        .filter(Score.difficulty == 'easy')
-        .order_by(Score.score.desc())
-        .limit(10)
-        .all()
+
+    def get_top_scores(difficulty):
+
+        results = (
+            db.session.query(Score, User)
+            .join(
+                User,
+                Score.user_id == User.id
+            )
+            .filter(
+                Score.difficulty == difficulty
+            )
+            .order_by(
+                Score.score.desc()
+            )
+            .all()
+        )
+
+
+        top_scores = []
+
+        seen_users = set()
+
+
+        for score, user in results:
+
+            if user.id in seen_users:
+                continue
+
+
+            seen_users.add(user.id)
+
+            top_scores.append(
+                (score, user)
+            )
+
+
+            if len(top_scores) == 10:
+                break
+
+
+        return top_scores
+
+
+    easy_scores = get_top_scores(
+        'easy'
     )
 
-    medium_scores = (
-        db.session.query(Score, User)
-        .join(User, Score.user_id == User.id)
-        .filter(Score.difficulty == 'medium')
-        .order_by(Score.score.desc())
-        .limit(10)
-        .all()
+    medium_scores = get_top_scores(
+        'medium'
     )
 
-    hard_scores = (
-        db.session.query(Score, User)
-        .join(User, Score.user_id == User.id)
-        .filter(Score.difficulty == 'hard')
-        .order_by(Score.score.desc())
-        .limit(10)
-        .all()
+    hard_scores = get_top_scores(
+        'hard'
     )
+
 
     return render_template(
         'leaderboard.html',

@@ -228,14 +228,14 @@ Tink
             </div>
 
             <!-- Launch Action Button -->
-            <button disabled
+            <!-- <button disabled
                 class="w-full py-2.5 px-4 bg-slate-400 text-white font-bold sketch-border cursor-not-allowed">
                 Coming Soon
-            </button>
-            <!-- <button onclick="triggerCardAction('Tic-Tac-Toe')"
+            </button> -->
+            <a href="{{ url_for('tictactoe.tictactoe') }}"
                 class="w-full py-2.5 px-4 bg-sky-600 hover:bg-sky-700 text-white font-bold sketch-border transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm">
                 <i class="fa-solid fa-pencil"></i> Select Game
-            </button> -->
+            </a>
         </div>
 
         <!-- Card 2: Minesweeper -->
