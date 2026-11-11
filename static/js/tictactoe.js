@@ -1,11 +1,23 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    const boardElement = document.querySelector('.tictactoe-board');
-    const cells = document.querySelectorAll('.tictactoe-cell');
-    const statusElement = document.getElementById('game-status');
-    const resetButton = document.getElementById('reset-button');
+    const boardElement =
+        document.querySelector('.tictactoe-board');
 
-    const moveUrl = boardElement.dataset.moveUrl;
+    const cells =
+        document.querySelectorAll('.tictactoe-cell');
+
+    const statusElement =
+        document.getElementById('game-status');
+
+    const resetButton =
+        document.getElementById('reset-button');
+
+    const modeButtons =
+        document.querySelectorAll('.game-mode-btn');
+
+    const moveUrl =
+        boardElement.dataset.moveUrl;
+
 
     let board = [
         '',
@@ -19,26 +31,152 @@ document.addEventListener('DOMContentLoaded', () => {
         ''
     ];
 
+
     let currentPlayer = 'X';
+
+    let gameMode = 'single';
+
     let gameOver = false;
+
     let isProcessingMove = false;
+
+
+    async function sendMove(
+        position,
+        player
+    ) {
+
+        const response = await fetch(
+            moveUrl,
+            {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type':
+                        'application/json'
+                },
+
+                body: JSON.stringify({
+                    board: board,
+                    position: position,
+                    player: player
+                })
+            }
+        );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                'Unable to make move.'
+            );
+
+        }
+
+
+        board = data.board;
+
+        updateBoard();
+
+
+        if (
+            typeof sound !== 'undefined'
+        ) {
+            sound.playClick();
+        }
+
+
+        if (data.winner) {
+
+            statusElement.textContent =
+                `Player ${data.winner} wins! 🎉`;
+
+
+            data.winning_positions.forEach(
+                (position) => {
+
+                    cells[
+                        position
+                    ].classList.add(
+                        'winner'
+                    );
+
+                }
+            );
+
+
+            gameOver = true;
+
+            disableBoard();
+
+
+            if (
+                typeof sound !==
+                'undefined'
+            ) {
+                sound.playWin();
+            }
+
+
+            return true;
+        }
+
+
+        if (data.draw) {
+
+            statusElement.textContent =
+                'It is a draw!';
+
+
+            gameOver = true;
+
+            disableBoard();
+
+
+            return true;
+        }
+
+
+        return false;
+    }
 
 
     async function handleCellClick(event) {
 
-        if (gameOver || isProcessingMove) {
+        if (
+            gameOver ||
+            isProcessingMove
+        ) {
             return;
         }
 
 
-        const cell = event.currentTarget;
+        if (
+            gameMode === 'single' &&
+            currentPlayer !== 'X'
+        ) {
+            return;
+        }
 
-        const position = Number(
-            cell.dataset.position
-        );
+
+        const cell =
+            event.currentTarget;
 
 
-        if (board[position] !== '') {
+        const position =
+            Number(
+                cell.dataset.position
+            );
+
+
+        if (
+            board[position] !== ''
+        ) {
             return;
         }
 
@@ -48,96 +186,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
 
-            const response = await fetch(
-                moveUrl,
-                {
-                    method: 'POST',
-
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-
-                    body: JSON.stringify({
-                        board: board,
-                        position: position,
-                        player: currentPlayer
-                    })
-                }
-            );
+            const gameFinished =
+                await sendMove(
+                    position,
+                    currentPlayer
+                );
 
 
-            const data = await response.json();
-
-
-            if (!response.ok) {
-
-                statusElement.textContent =
-                    data.error || 'Unable to make move.';
-
+            if (gameFinished) {
                 return;
             }
-
-
-            board = data.board;
-
-            updateBoard();
 
 
             if (
-                typeof sound !== 'undefined'
+                gameMode === 'single'
             ) {
-                sound.playClick();
-            }
 
-
-            if (data.winner) {
+                currentPlayer = 'O';
 
                 statusElement.textContent =
-                    `Player ${data.winner} wins! 🎉`;
-
-                data.winning_positions.forEach((position) => {
-
-                    cells[position].classList.add(
-                        'winner'
-                    );
-
-                });
-
-                gameOver = true;
-
-                disableBoard();
-
-                if (
-                    typeof sound !== 'undefined'
-                ) {
-                    sound.playWin();
-                }
-
-                return;
-            }
+                    "Computer's turn...";
 
 
-            if (data.draw) {
+                await computerMove();
+
+            } else {
+
+                currentPlayer =
+                    currentPlayer === 'X'
+                        ? 'O'
+                        : 'X';
+
 
                 statusElement.textContent =
-                    'It is a draw!';
+                    `Player ${currentPlayer}'s turn`;
 
-                gameOver = true;
-
-                disableBoard();
-
-                return;
             }
-
-
-            currentPlayer =
-                currentPlayer === 'X'
-                    ? 'O'
-                    : 'X';
-
-
-            statusElement.textContent =
-                `Player ${currentPlayer}'s turn`;
 
         } catch (error) {
 
@@ -159,49 +243,259 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    function updateBoard() {
+    async function computerMove() {
 
-        cells.forEach((cell, index) => {
+        await new Promise(
+            (resolve) =>
+                setTimeout(
+                    resolve,
+                    500
+                )
+        );
 
-            cell.textContent =
-                board[index];
+
+        const winningCombinations = [
+            [0, 1, 2],
+            [3, 4, 5],
+            [6, 7, 8],
+
+            [0, 3, 6],
+            [1, 4, 7],
+            [2, 5, 8],
+
+            [0, 4, 8],
+            [2, 4, 6]
+        ];
 
 
-            cell.classList.remove(
-                'x-mark',
-                'o-mark'
+        function findWinningMove(player) {
+
+            for (const combination of winningCombinations) {
+
+                const [a, b, c] = combination;
+
+
+                const values = [
+                    board[a],
+                    board[b],
+                    board[c]
+                ];
+
+
+                const playerCount =
+                    values.filter(
+                        (value) =>
+                            value === player
+                    ).length;
+
+
+                const emptyCount =
+                    values.filter(
+                        (value) =>
+                            value === ''
+                    ).length;
+
+
+                if (
+                    playerCount === 2 &&
+                    emptyCount === 1
+                ) {
+
+                    if (board[a] === '') {
+                        return a;
+                    }
+
+                    if (board[b] === '') {
+                        return b;
+                    }
+
+                    if (board[c] === '') {
+                        return c;
+                    }
+
+                }
+
+            }
+
+
+            return null;
+        }
+
+
+        let position =
+            findWinningMove('O');
+
+
+        if (position === null) {
+
+            position =
+                findWinningMove('X');
+
+        }
+
+
+        if (
+            position === null &&
+            board[4] === ''
+        ) {
+
+            position = 4;
+
+        }
+
+
+        if (position === null) {
+
+            const corners = [
+                0,
+                2,
+                6,
+                8
+            ];
+
+
+            const availableCorners =
+                corners.filter(
+                    (index) =>
+                        board[index] === ''
+                );
+
+
+            if (
+                availableCorners.length > 0
+            ) {
+
+                const randomCorner =
+                    Math.floor(
+                        Math.random() *
+                        availableCorners.length
+                    );
+
+
+                position =
+                    availableCorners[
+                    randomCorner
+                    ];
+
+            }
+
+        }
+
+
+        if (position === null) {
+
+            const availablePositions = [];
+
+
+            board.forEach(
+                (value, index) => {
+
+                    if (value === '') {
+
+                        availablePositions.push(
+                            index
+                        );
+
+                    }
+
+                }
             );
 
 
-            if (board[index] === 'X') {
-                cell.classList.add(
-                    'x-mark'
-                );
+            if (
+                availablePositions.length === 0
+            ) {
+                return;
             }
 
 
-            if (board[index] === 'O') {
-                cell.classList.add(
+            const randomIndex =
+                Math.floor(
+                    Math.random() *
+                    availablePositions.length
+                );
+
+
+            position =
+                availablePositions[
+                randomIndex
+                ];
+
+        }
+
+
+        const gameFinished =
+            await sendMove(
+                position,
+                'O'
+            );
+
+
+        if (gameFinished) {
+            return;
+        }
+
+
+        currentPlayer = 'X';
+
+
+        statusElement.textContent =
+            "Player X's turn";
+
+    }
+
+
+    function updateBoard() {
+
+        cells.forEach(
+            (cell, index) => {
+
+                cell.textContent =
+                    board[index];
+
+
+                cell.classList.remove(
+                    'x-mark',
                     'o-mark'
                 );
+
+
+                if (
+                    board[index] === 'X'
+                ) {
+                    cell.classList.add(
+                        'x-mark'
+                    );
+                }
+
+
+                if (
+                    board[index] === 'O'
+                ) {
+                    cell.classList.add(
+                        'o-mark'
+                    );
+                }
+
+
+                cell.disabled =
+                    board[index] !== '';
+
             }
-
-
-            cell.disabled =
-                board[index] !== '';
-
-        });
+        );
 
     }
 
 
     function disableBoard() {
 
-        cells.forEach((cell) => {
+        cells.forEach(
+            (cell) => {
 
-            cell.disabled = true;
+                cell.disabled = true;
 
-        });
+            }
+        );
 
     }
 
@@ -222,7 +516,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
         currentPlayer = 'X';
+
         gameOver = false;
+
         isProcessingMove = false;
 
 
@@ -230,17 +526,21 @@ document.addEventListener('DOMContentLoaded', () => {
             "Player X's turn";
 
 
-        cells.forEach((cell) => {
+        cells.forEach(
+            (cell) => {
 
-            cell.textContent = '';
-            cell.disabled = false;
-            cell.classList.remove(
-                'x-mark',
-                'o-mark',
-                'winner'
-            );
+                cell.textContent = '';
 
-        });
+                cell.disabled = false;
+
+                cell.classList.remove(
+                    'x-mark',
+                    'o-mark',
+                    'winner'
+                );
+
+            }
+        );
 
 
         if (
@@ -249,19 +549,55 @@ document.addEventListener('DOMContentLoaded', () => {
             sound.playTink(1000);
         }
 
-
-
     }
 
 
-    cells.forEach((cell) => {
+    modeButtons.forEach(
+        (button) => {
 
-        cell.addEventListener(
-            'click',
-            handleCellClick
-        );
+            button.addEventListener(
+                'click',
+                () => {
 
-    });
+                    gameMode =
+                        button.dataset.mode;
+
+
+                    modeButtons.forEach(
+                        (modeButton) => {
+
+                            modeButton.classList.remove(
+                                'active'
+                            );
+
+                        }
+                    );
+
+
+                    button.classList.add(
+                        'active'
+                    );
+
+
+                    resetGame();
+
+                }
+            );
+
+        }
+    );
+
+
+    cells.forEach(
+        (cell) => {
+
+            cell.addEventListener(
+                'click',
+                handleCellClick
+            );
+
+        }
+    );
 
 
     resetButton.addEventListener(
