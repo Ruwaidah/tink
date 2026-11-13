@@ -15,6 +15,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const modeButtons =
         document.querySelectorAll('.game-mode-btn');
 
+    const playerScoreElement =
+        document.getElementById('player-score');
+
+    const drawScoreElement =
+        document.getElementById('draw-score');
+
+    const computerScoreElement =
+        document.getElementById('computer-score');
+
+
+    let playerScore = 0;
+    let drawScore = 0;
+    let computerScore = 0;
+
     const moveUrl =
         boardElement.dataset.moveUrl;
 
@@ -93,6 +107,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (data.winner) {
 
+            if (data.winner === 'X') {
+                playerScore++;
+            }
+
+            if (data.winner === 'O') {
+                computerScore++;
+            }
+
+            updateScoreboard();
+
             statusElement.textContent =
                 `Player ${data.winner} wins! 🎉`;
 
@@ -128,6 +152,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
         if (data.draw) {
+
+            drawScore++;
+
+            updateScoreboard();
 
             statusElement.textContent =
                 'It is a draw!';
@@ -499,6 +527,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     }
 
+    function updateScoreboard() {
+
+        playerScoreElement.textContent =
+            playerScore;
+
+        drawScoreElement.textContent =
+            drawScore;
+
+        computerScoreElement.textContent =
+            computerScore;
+
+    }
+
 
     function resetGame() {
 
@@ -577,6 +618,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     button.classList.add(
                         'active'
                     );
+
+                    playerScore = 0;
+                    drawScore = 0;
+                    computerScore = 0;
+
+                    updateScoreboard();
 
 
                     resetGame();

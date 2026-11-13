@@ -50,6 +50,58 @@
         4px 4px 0 rgba(64, 196, 255, 0.08);
 }
 
+.tictactoe-scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+
+.score-box {
+    min-width: 90px;
+    padding: 10px 14px;
+
+    background: rgba(30, 48, 66, 0.85);
+
+    border: 2px solid rgba(226, 241, 255, 0.18);
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: 'Patrick Hand', cursive;
+}
+
+
+.score-label {
+    font-size: 0.95rem;
+    color: #94a3b8;
+}
+
+
+.score-box strong {
+    font-size: 1.6rem;
+    color: #fbbf24;
+}
+
+
+body.paper-mode .score-box {
+    background: rgba(255, 255, 255, 0.85);
+
+    border-color: rgba(51, 65, 85, 0.2);
+}
+
+
+body.paper-mode .score-label {
+    color: #64748b;
+}
+
+
+body.paper-mode .score-box strong {
+    color: #d97706;
+}
+
 
 #game-status {
     margin: 0 0 22px;
