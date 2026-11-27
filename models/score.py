@@ -8,6 +8,12 @@ class Score(db.Model):
 
     user_id=db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
 
+    game = db.Column(
+        db.String(30),
+        nullable=False,
+        default='minesweeper'
+    )
+
     difficulty = db.Column(
         db.String(20),
         nullable=False

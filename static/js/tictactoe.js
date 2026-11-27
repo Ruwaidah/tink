@@ -24,6 +24,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const computerScoreElement =
         document.getElementById('computer-score');
 
+    const leftScoreLabel =
+        document.getElementById(
+            'left-score-label'
+        );
+
+    const rightScoreLabel =
+        document.getElementById(
+            'right-score-label'
+        );
+
+    const playAgainButton =
+        document.getElementById(
+            'play-again-button'
+        );
+
+    const roundCounter =
+        document.getElementById(
+            'round-counter'
+        );
+
+    let roundNumber = 1;
+
 
     let playerScore = 0;
     let drawScore = 0;
@@ -31,6 +53,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const moveUrl =
         boardElement.dataset.moveUrl;
+
+    const scoreUrl =
+        boardElement.dataset.scoreUrl;
+
+    const isLoggedIn =
+        boardElement.dataset.loggedIn === 'true';
 
 
     let board = [
@@ -53,6 +81,59 @@ document.addEventListener('DOMContentLoaded', () => {
     let gameOver = false;
 
     let isProcessingMove = false;
+
+
+    async function saveTicTacToeWin() {
+
+        if (!isLoggedIn) {
+            return;
+        }
+
+
+        try {
+
+            const response = await fetch(
+                scoreUrl,
+                {
+                    method: 'POST',
+
+                    headers: {
+                        'Content-Type':
+                            'application/json'
+                    },
+
+                    body: JSON.stringify({
+                        game: 'tictactoe',
+                        difficulty: 'single',
+                        score: 1
+                    })
+                }
+            );
+
+
+            const data =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                console.error(
+                    'Score save error:',
+                    data.error
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                'Unable to save Tic-Tac-Toe score:',
+                error
+            );
+
+        }
+
+    }
 
 
     async function sendMove(
@@ -82,7 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const data =
             await response.json();
 
-
         if (!response.ok) {
 
             throw new Error(
@@ -92,11 +172,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         }
 
-
         board = data.board;
 
         updateBoard();
-
 
         if (
             typeof sound !== 'undefined'
@@ -104,11 +182,17 @@ document.addEventListener('DOMContentLoaded', () => {
             sound.playClick();
         }
 
-
         if (data.winner) {
 
             if (data.winner === 'X') {
+
                 playerScore++;
+
+
+                if (gameMode === 'single') {
+                    await saveTicTacToeWin();
+                }
+
             }
 
             if (data.winner === 'O') {
@@ -119,7 +203,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
             statusElement.textContent =
                 `Player ${data.winner} wins! 🎉`;
-
 
             data.winning_positions.forEach(
                 (position) => {
@@ -133,11 +216,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             );
 
-
             gameOver = true;
 
             disableBoard();
-
 
             if (
                 typeof sound !==
@@ -145,11 +226,10 @@ document.addEventListener('DOMContentLoaded', () => {
             ) {
                 sound.playWin();
             }
-
+            playAgainButton.hidden = false;
 
             return true;
         }
-
 
         if (data.draw) {
 
@@ -160,15 +240,14 @@ document.addEventListener('DOMContentLoaded', () => {
             statusElement.textContent =
                 'It is a draw!';
 
-
             gameOver = true;
 
             disableBoard();
 
+            playAgainButton.hidden = false;
 
             return true;
         }
-
 
         return false;
     }
@@ -183,7 +262,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-
         if (
             gameMode === 'single' &&
             currentPlayer !== 'X'
@@ -191,16 +269,13 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-
         const cell =
             event.currentTarget;
-
 
         const position =
             Number(
                 cell.dataset.position
             );
-
 
         if (
             board[position] !== ''
@@ -208,9 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-
         isProcessingMove = true;
-
 
         try {
 
@@ -220,11 +293,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     currentPlayer
                 );
 
-
             if (gameFinished) {
                 return;
             }
-
 
             if (
                 gameMode === 'single'
@@ -245,7 +316,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         ? 'O'
                         : 'X';
 
-
                 statusElement.textContent =
                     `Player ${currentPlayer}'s turn`;
 
@@ -257,7 +327,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 'Tic-Tac-Toe move error:',
                 error
             );
-
 
             statusElement.textContent =
                 'Unable to make move.';
@@ -281,7 +350,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 )
         );
 
-
         const winningCombinations = [
             [0, 1, 2],
             [3, 4, 5],
@@ -295,13 +363,11 @@ document.addEventListener('DOMContentLoaded', () => {
             [2, 4, 6]
         ];
 
-
         function findWinningMove(player) {
 
             for (const combination of winningCombinations) {
 
                 const [a, b, c] = combination;
-
 
                 const values = [
                     board[a],
@@ -309,13 +375,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     board[c]
                 ];
 
-
                 const playerCount =
                     values.filter(
                         (value) =>
                             value === player
                     ).length;
-
 
                 const emptyCount =
                     values.filter(
@@ -345,14 +409,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             }
 
-
             return null;
         }
 
-
         let position =
             findWinningMove('O');
-
 
         if (position === null) {
 
@@ -360,7 +421,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 findWinningMove('X');
 
         }
-
 
         if (
             position === null &&
@@ -371,7 +431,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         }
 
-
         if (position === null) {
 
             const corners = [
@@ -381,13 +440,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 8
             ];
 
-
             const availableCorners =
                 corners.filter(
                     (index) =>
                         board[index] === ''
                 );
-
 
             if (
                 availableCorners.length > 0
@@ -399,7 +456,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         availableCorners.length
                     );
 
-
                 position =
                     availableCorners[
                     randomCorner
@@ -409,11 +465,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         }
 
-
         if (position === null) {
 
             const availablePositions = [];
-
 
             board.forEach(
                 (value, index) => {
@@ -429,20 +483,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             );
 
-
             if (
                 availablePositions.length === 0
             ) {
                 return;
             }
 
-
             const randomIndex =
                 Math.floor(
                     Math.random() *
                     availablePositions.length
                 );
-
 
             position =
                 availablePositions[
@@ -451,21 +502,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         }
 
-
         const gameFinished =
             await sendMove(
                 position,
                 'O'
             );
 
-
         if (gameFinished) {
             return;
         }
 
-
         currentPlayer = 'X';
-
 
         statusElement.textContent =
             "Player X's turn";
@@ -481,12 +528,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 cell.textContent =
                     board[index];
 
-
                 cell.classList.remove(
                     'x-mark',
                     'o-mark'
                 );
-
 
                 if (
                     board[index] === 'X'
@@ -496,7 +541,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     );
                 }
 
-
                 if (
                     board[index] === 'O'
                 ) {
@@ -504,7 +548,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         'o-mark'
                     );
                 }
-
 
                 cell.disabled =
                     board[index] !== '';
@@ -555,17 +598,15 @@ document.addEventListener('DOMContentLoaded', () => {
             ''
         ];
 
-
         currentPlayer = 'X';
 
         gameOver = false;
 
         isProcessingMove = false;
-
+        playAgainButton.hidden = true;
 
         statusElement.textContent =
             "Player X's turn";
-
 
         cells.forEach(
             (cell) => {
@@ -583,12 +624,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         );
 
-
         if (
             typeof sound !== 'undefined'
         ) {
             sound.playTink(1000);
         }
+
+        roundCounter.textContent =
+            `Round ${roundNumber}`;
 
     }
 
@@ -603,6 +646,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     gameMode =
                         button.dataset.mode;
 
+                    if (gameMode === 'single') {
+
+                        leftScoreLabel.textContent =
+                            'You';
+
+                        rightScoreLabel.textContent =
+                            'Computer';
+
+                    } else {
+
+                        leftScoreLabel.textContent =
+                            'Player X';
+
+                        rightScoreLabel.textContent =
+                            'Player O';
+
+                    }
 
                     modeButtons.forEach(
                         (modeButton) => {
@@ -614,7 +674,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     );
 
-
                     button.classList.add(
                         'active'
                     );
@@ -625,8 +684,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     updateScoreboard();
 
-
                     resetGame();
+                    roundNumber = 1;
 
                 }
             );
@@ -650,6 +709,17 @@ document.addEventListener('DOMContentLoaded', () => {
     resetButton.addEventListener(
         'click',
         resetGame
+    );
+
+    playAgainButton.addEventListener(
+        'click',
+        () => {
+
+            roundNumber++;
+
+            resetGame();
+
+        }
     );
 
 });

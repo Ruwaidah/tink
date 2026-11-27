@@ -18,7 +18,8 @@ Leaderboard | Tink
 
         <h1>Leaderboard</h1>
 
-        <h2>Easy</h2>
+
+        <h2>💣 Minesweeper — Easy</h2>
 
         {% for score, user in easy_scores %}
         <p>
@@ -31,7 +32,8 @@ Leaderboard | Tink
         <p>No scores yet.</p>
         {% endfor %}
 
-        <h2>Medium</h2>
+
+        <h2>💣 Minesweeper — Medium</h2>
 
         {% for score, user in medium_scores %}
         <p>
@@ -44,7 +46,8 @@ Leaderboard | Tink
         <p>No scores yet.</p>
         {% endfor %}
 
-        <h2>Hard</h2>
+
+        <h2>💣 Minesweeper — Hard</h2>
 
         {% for score, user in hard_scores %}
         <p>
@@ -57,6 +60,21 @@ Leaderboard | Tink
         <p>No scores yet.</p>
         {% endfor %}
 
+
+        <h2>❌ Tic-Tac-Toe</h2>
+
+        {% for user, wins in tictactoe_scores %}
+        <p>
+            {{ loop.index }}.
+            {{ user.username }}
+            -
+            {{ wins }} wins
+        </p>
+        {% else %}
+        <p>No Tic-Tac-Toe scores yet.</p>
+        {% endfor %}
+
+
         <a href="{{ url_for('home') }}">
             Home
         </a>
@@ -68,4 +86,5 @@ Leaderboard | Tink
     </section>
 
 </main>
+
 {% endblock %}

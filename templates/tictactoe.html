@@ -19,22 +19,42 @@
         <h1>Tic-Tac-Toe</h1>
 
     </div>
+    <p id="round-counter" class="round-counter">
+        Round 1
+    </p>
 
     <div class="tictactoe-scoreboard">
 
         <div class="score-box">
-            <span class="score-label">You</span>
-            <strong id="player-score">0</strong>
+            <span class="score-label" id="left-score-label">
+                You
+            </span>
+
+            <strong id="player-score">
+                0
+            </strong>
         </div>
 
-        <div class="score-box">
-            <span class="score-label">Draws</span>
-            <strong id="draw-score">0</strong>
-        </div>
 
         <div class="score-box">
-            <span class="score-label">Computer</span>
-            <strong id="computer-score">0</strong>
+            <span class="score-label">
+                Draws
+            </span>
+
+            <strong id="draw-score">
+                0
+            </strong>
+        </div>
+
+
+        <div class="score-box">
+            <span class="score-label" id="right-score-label">
+                Computer
+            </span>
+
+            <strong id="computer-score">
+                0
+            </strong>
         </div>
 
     </div>
@@ -47,8 +67,9 @@
         </p>
 
 
-        <div class="tictactoe-board" data-move-url="{{ url_for('tictactoe.make_move') }}">
-
+        <div class="tictactoe-board" data-move-url="{{ url_for('tictactoe.make_move') }}"
+            data-score-url="{{ url_for('score.save_score') }}"
+            data-logged-in="{{ 'true' if session.get('user_id') else 'false' }}">
             {% for cell in board %}
 
             <button class="tictactoe-cell" type="button" data-position="{{ loop.index0 }}">
@@ -58,7 +79,9 @@
             {% endfor %}
 
         </div>
-
+        <button id="play-again-button" class="tictactoe-reset-btn play-again-btn" type="button" hidden>
+            Play Again
+        </button>
 
         <button id="reset-button" class="tictactoe-reset-btn" type="button">
             New Game

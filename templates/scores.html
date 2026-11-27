@@ -29,12 +29,12 @@ Tink - My Scores
                 <h1>My Scores</h1>
 
                 <p>
-                    Track your best Minesweeper results.
+                    Track your Tink game results.
+
                 </p>
             </div>
 
         </div>
-
 
         <!-- Best Scores -->
         <section class="best-scores-section">
@@ -165,6 +165,24 @@ Tink - My Scores
             </div>
 
         </section>
+        <div class="tictactoe-score-summary">
+
+            <h2>❌ Tic-Tac-Toe</h2>
+
+            <div class="score-box">
+
+                <span>
+                    Wins
+                </span>
+
+                <strong>
+                    {{ tictactoe_wins }}
+                </strong>
+
+            </div>
+
+        </div>
+
 
 
         <!-- Score History -->
@@ -190,7 +208,8 @@ Tink - My Scores
                     <thead>
 
                         <tr>
-                            <th>Difficulty</th>
+                            <th>Game</th>
+                            <th>Mode</th>
                             <th>Score</th>
                             <th>Date</th>
                         </tr>
@@ -205,37 +224,37 @@ Tink - My Scores
                         <tr>
 
                             <td>
-
-                                <span class="difficulty-pill {{ score.difficulty }}">
-
-                                    {{ score.difficulty|capitalize }}
-
-                                </span>
-
+                                {% if score.game == 'tictactoe' %}
+                                Tic-Tac-Toe
+                                {% else %}
+                                Minesweeper
+                                {% endif %}
                             </td>
-
-
-                            <td class="score-number">
-
-                                {{ score.score }}
-
-                            </td>
-
 
                             <td>
-
-                                {% if score.created_at %}
-
-                                {{ score.created_at.strftime('%b %d, %Y') }}
-
-                                {% else %}
-
-                                —
-
-                                {% endif %}
-
+                                {{ score.difficulty|capitalize }}
                             </td>
 
+                            <td>
+                                {{ score.score }}
+                            </td>
+
+                            <td>
+                                {% if score.local_created_at %}
+                                {{ score.local_created_at.strftime('%b %d, %Y') }}
+                                {% else %}
+                                —
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="4">
+                                No scores yet.
+                            </td>
                         </tr>
 
                         {% endfor %}
@@ -258,9 +277,8 @@ Tink - My Scores
                 </h3>
 
                 <p>
-                    Win a Minesweeper game and your score will appear here.
+                    Play a Tink game and your saved results will appear here.
                 </p>
-
 
                 <a href="{{ url_for('minesweeper.minesweeper') }}" class="play-btn">
                     <i class="fa-solid fa-bomb"></i>
