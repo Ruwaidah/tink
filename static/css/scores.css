@@ -598,3 +598,43 @@ body.paper-mode .scores-link {
         flex-wrap: wrap;
     }
 }
+
+
+/* Tic-Tac-Toe Summary */
+
+.tictactoe-score-summary {
+    margin-top: 30px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+
+    border-top: 1px dashed rgba(226, 241, 255, 0.2);
+}
+
+.tictactoe-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tictactoe-wins .difficulty-icon {
+    color: #fbbf24;
+}
+
+.tictactoe-wins strong {
+    color: #fbbf24;
+}
+
+body.paper-mode .tictactoe-score-summary {
+    border-color: rgba(51, 65, 85, 0.2);
+}
+
+body.paper-mode .tictactoe-wins .difficulty-icon,
+body.paper-mode .tictactoe-wins strong {
+    color: #d97706;
+}
+
+@media (max-width: 600px) {
+    .tictactoe-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

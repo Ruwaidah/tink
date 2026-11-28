@@ -8,9 +8,9 @@ Tink - My Scores
 {% block styles %}
 
 <link rel="stylesheet" href="{{ url_for('static', filename='css/scores.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/game-tabs.css') }}">
 
 {% endblock %}
-
 
 {% block content %}
 
@@ -36,15 +36,30 @@ Tink - My Scores
 
         </div>
 
-        <!-- Best Scores -->
-        <section class="best-scores-section">
+        <div class="game-tabs">
 
+            <button type="button" class="game-tab active" data-game-tab="all" aria-pressed="true">
+                All Games
+            </button>
+
+            <button type="button" class="game-tab" data-game-tab="minesweeper" aria-pressed="false">
+                💣 Minesweeper
+            </button>
+
+            <button type="button" class="game-tab" data-game-tab="tictactoe" aria-pressed="false">
+                ❌ Tic-Tac-Toe
+            </button>
+
+        </div>
+
+        <!-- Best Scores -->
+        <section class="best-scores-section game-section" data-game-section="minesweeper">
             <div class="section-title">
 
                 <i class="fa-solid fa-star"></i>
 
                 <h2>
-                    Best Scores
+                    Minesweeper Best Scores
                 </h2>
 
             </div>
@@ -165,25 +180,37 @@ Tink - My Scores
             </div>
 
         </section>
-        <div class="tictactoe-score-summary">
+        <section class="tictactoe-score-summary game-section" data-game-section="tictactoe">
+            <div class="section-title">
+                <i class="fa-solid fa-gamepad"></i>
+                <h2>Tic-Tac-Toe</h2>
+            </div>
 
-            <h2>❌ Tic-Tac-Toe</h2>
+            <div class="tictactoe-stats-grid">
 
-            <div class="score-box">
+                <div class="best-score-card tictactoe-wins">
 
-                <span>
-                    Wins
-                </span>
+                    <div class="difficulty-icon">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
 
-                <strong>
-                    {{ tictactoe_wins }}
-                </strong>
+                    <span class="difficulty-name">
+                        Total Wins
+                    </span>
+
+                    <strong>
+                        {{ tictactoe_wins }}
+                    </strong>
+
+                    <span class="score-label">
+                        Against Computer
+                    </span>
+
+                </div>
 
             </div>
 
-        </div>
-
-
+        </section>
 
         <!-- Score History -->
         <section class="score-history-section">
@@ -218,10 +245,9 @@ Tink - My Scores
 
 
                     <tbody>
-
                         {% for score in scores %}
 
-                        <tr>
+                        <tr class="game-section" data-game-section="{{ score.game }}">
 
                             <td>
                                 {% if score.game == 'tictactoe' %}
@@ -259,12 +285,17 @@ Tink - My Scores
 
                         {% endfor %}
 
+                        <tr id="filtered-empty-row" hidden>
+                            <td colspan="4" id="filtered-empty-message">
+                                No saved scores yet.
+                            </td>
+                        </tr>
+
                     </tbody>
 
                 </table>
 
             </div>
-
 
             {% else %}
 
@@ -292,7 +323,6 @@ Tink - My Scores
 
         </section>
 
-
         <!-- Navigation -->
         <div class="scores-actions">
 
@@ -300,7 +330,6 @@ Tink - My Scores
                 <i class="fa-solid fa-house"></i>
                 Home
             </a>
-
 
             <a href="{{ url_for('score.leaderboard') }}" class="scores-link">
                 <i class="fa-solid fa-trophy"></i>
@@ -312,5 +341,11 @@ Tink - My Scores
     </section>
 
 </main>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/game-tabs.js') }}"></script>
 
 {% endblock %}

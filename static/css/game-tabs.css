@@ -1,0 +1,48 @@
+.game-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.game-tab {
+    padding: 9px 16px;
+    border: 2px solid rgba(226, 241, 255, 0.25);
+    border-radius: 9px;
+    background: #1e3042;
+    color: #e2f1ff;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-tab:hover {
+    border-color: #40c4ff;
+    transform: translateY(-2px);
+}
+
+.game-tab.active {
+    background: rgba(251, 191, 36, 0.15);
+    border-color: #fbbf24;
+    color: #fbbf24;
+}
+
+.game-section[hidden] {
+    display: none;
+}
+
+/* Paper mode */
+
+body.paper-mode .game-tab {
+    background: #ffffff;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+body.paper-mode .game-tab.active {
+    background: rgba(217, 119, 6, 0.1);
+    border-color: #d97706;
+    color: #d97706;
+}

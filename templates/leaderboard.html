@@ -7,7 +7,7 @@ Leaderboard | Tink
 {% block styles %}
 
 <link rel="stylesheet" href="{{ url_for('static', filename='css/leaderboard.css') }}">
-
+<link rel="stylesheet" href="{{ url_for('static', filename='css/game-tabs.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -17,63 +17,81 @@ Leaderboard | Tink
     <section class="leaderboard-panel">
 
         <h1>Leaderboard</h1>
+        <div class="game-tabs">
+
+            <button type="button" class="game-tab active" data-game-tab="all" aria-pressed="true">
+                All Games
+            </button>
+
+            <button type="button" class="game-tab" data-game-tab="minesweeper" aria-pressed="false">
+                💣 Minesweeper
+            </button>
+
+            <button type="button" class="game-tab" data-game-tab="tictactoe" aria-pressed="false">
+                ❌ Tic-Tac-Toe
+            </button>
+
+        </div>
+        <div class="game-section" data-game-section="minesweeper">
+
+            <h2>💣 Minesweeper — Easy</h2>
+
+            {% for score, user in easy_scores %}
+            <p>
+                {{ loop.index }}.
+                {{ user.username }}
+                -
+                {{ score.score }}
+            </p>
+            {% else %}
+            <p>No scores yet.</p>
+            {% endfor %}
 
 
-        <h2>💣 Minesweeper — Easy</h2>
+            <h2>💣 Minesweeper — Medium</h2>
 
-        {% for score, user in easy_scores %}
-        <p>
-            {{ loop.index }}.
-            {{ user.username }}
-            -
-            {{ score.score }}
-        </p>
-        {% else %}
-        <p>No scores yet.</p>
-        {% endfor %}
-
-
-        <h2>💣 Minesweeper — Medium</h2>
-
-        {% for score, user in medium_scores %}
-        <p>
-            {{ loop.index }}.
-            {{ user.username }}
-            -
-            {{ score.score }}
-        </p>
-        {% else %}
-        <p>No scores yet.</p>
-        {% endfor %}
+            {% for score, user in medium_scores %}
+            <p>
+                {{ loop.index }}.
+                {{ user.username }}
+                -
+                {{ score.score }}
+            </p>
+            {% else %}
+            <p>No scores yet.</p>
+            {% endfor %}
 
 
-        <h2>💣 Minesweeper — Hard</h2>
+            <h2>💣 Minesweeper — Hard</h2>
 
-        {% for score, user in hard_scores %}
-        <p>
-            {{ loop.index }}.
-            {{ user.username }}
-            -
-            {{ score.score }}
-        </p>
-        {% else %}
-        <p>No scores yet.</p>
-        {% endfor %}
+            {% for score, user in hard_scores %}
+            <p>
+                {{ loop.index }}.
+                {{ user.username }}
+                -
+                {{ score.score }}
+            </p>
+            {% else %}
+            <p>No scores yet.</p>
+            {% endfor %}
 
+        </div>
 
-        <h2>❌ Tic-Tac-Toe</h2>
+        <div class="game-section" data-game-section="tictactoe">
 
-        {% for user, wins in tictactoe_scores %}
-        <p>
-            {{ loop.index }}.
-            {{ user.username }}
-            -
-            {{ wins }} wins
-        </p>
-        {% else %}
-        <p>No Tic-Tac-Toe scores yet.</p>
-        {% endfor %}
+            <h2>❌ Tic-Tac-Toe</h2>
 
+            {% for user, wins in tictactoe_scores %}
+            <p>
+                {{ loop.index }}.
+                {{ user.username }}
+                -
+                {{ wins }} wins
+            </p>
+            {% else %}
+            <p>No Tic-Tac-Toe scores yet.</p>
+            {% endfor %}
+        </div>
 
         <a href="{{ url_for('home') }}">
             Home
@@ -86,5 +104,11 @@ Leaderboard | Tink
     </section>
 
 </main>
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/game-tabs.js') }}"></script>
+
+{% endblock %}
 
 {% endblock %}
