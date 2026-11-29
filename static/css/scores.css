@@ -638,3 +638,97 @@ body.paper-mode .tictactoe-wins strong {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Snake Sketch Statistics */
+
+.snake-stats-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: 'Caveat', cursive;
+    font-size: 2rem;
+
+    color: #34d399;
+
+    margin: 24px 0 16px;
+}
+
+.snake-stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.snake-stat-card {
+    --stat-color: #34d399;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 24px 12px;
+
+    background: rgba(15, 25, 35, 0.85);
+
+    border: 1px solid var(--stat-color);
+    border-radius: 12px;
+
+    box-shadow: 0 0 15px rgba(52, 211, 153, 0.08);
+
+    transition: transform 0.25s,
+        box-shadow 0.25s;
+}
+
+.snake-stat-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.2);
+}
+
+.snake-stat-card i {
+    font-size: 1.6rem;
+    color: var(--stat-color);
+}
+
+.snake-stat-card span {
+    font-family: 'Patrick Hand', cursive;
+    color: #cbd5e1;
+    font-size: 1rem;
+}
+
+.snake-stat-card strong {
+    font-family: 'VT323', monospace;
+    font-size: 3rem;
+
+    color: var(--stat-color);
+
+    text-shadow: 0 0 12px var(--stat-color);
+}
+
+.snake-stat-best {
+    --stat-color: #ffd740;
+}
+
+.snake-stat-played {
+    --stat-color: #40c4ff;
+}
+
+.snake-stat-average {
+    --stat-color: #34d399;
+}
+
+@media (max-width: 550px) {
+
+    .snake-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

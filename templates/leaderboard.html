@@ -31,6 +31,13 @@ Leaderboard | Tink
                 ❌ Tic-Tac-Toe
             </button>
 
+            <button type="button" class="game-tab" data-game-tab="snake" aria-pressed="false">
+
+                <i class="fa-solid fa-staff-snake"></i>
+                Snake Sketch
+
+            </button>
+
         </div>
         <div class="game-section" data-game-section="minesweeper">
 
@@ -92,6 +99,86 @@ Leaderboard | Tink
             <p>No Tic-Tac-Toe scores yet.</p>
             {% endfor %}
         </div>
+
+        <!-- Snake Sketch Leaderboard -->
+
+        <section class="game-section" data-game-section="snake">
+
+            <h2 class="snake-leaderboard-title">
+
+                <i class="fa-solid fa-staff-snake"></i>
+
+                Snake Sketch Champions
+
+            </h2>
+
+            <p class="snake-leaderboard-subtitle">
+                Classic Mode — Top 10 Players
+            </p>
+
+            {% if snake_scores %}
+
+            <table class="snake-leaderboard-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th>Best Score</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for score, user in snake_scores %}
+
+                    <tr>
+
+                        <td>
+
+                            {% if loop.index <= 3 %} <i class="fa-solid fa-trophy rank-{{ loop.index }}"></i>
+
+                                {% else %}
+
+                                #{{ loop.index }}
+
+                                {% endif %}
+
+                        </td>
+
+                        <td>{{ user.username }}</td>
+
+                        <td class="snake-rank-score">
+                            {{ score.score }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="snake-leaderboard-empty">
+
+                <i class="fa-solid fa-trophy"></i>
+
+                <p>No Snake Sketch scores yet.</p>
+
+                <a href="{{ url_for('snake.snake') }}">
+                    Be the first champion!
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </section>
 
         <a href="{{ url_for('home') }}">
             Home

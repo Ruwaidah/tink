@@ -50,6 +50,13 @@ Tink - My Scores
                 ❌ Tic-Tac-Toe
             </button>
 
+            <button type="button" class="game-tab" data-game-tab="snake">
+
+                <i class="fa-solid fa-staff-snake"></i>
+                Snake Sketch
+
+            </button>
+
         </div>
 
         <!-- Best Scores -->
@@ -63,7 +70,6 @@ Tink - My Scores
                 </h2>
 
             </div>
-
 
             <div class="best-score-grid">
 
@@ -180,6 +186,9 @@ Tink - My Scores
             </div>
 
         </section>
+
+        <!-- tictactoe Sketch Statistics -->
+
         <section class="tictactoe-score-summary game-section" data-game-section="tictactoe">
             <div class="section-title">
                 <i class="fa-solid fa-gamepad"></i>
@@ -205,6 +214,54 @@ Tink - My Scores
                     <span class="score-label">
                         Against Computer
                     </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Snake Sketch Statistics -->
+
+        <section class="game-section" data-game-section="snake">
+
+            <h2 class="snake-stats-title">
+
+                <i class="fa-solid fa-staff-snake"></i>
+
+                Snake Sketch
+
+            </h2>
+
+            <div class="snake-stats-grid">
+
+                <div class="snake-stat-card snake-stat-best">
+
+                    <i class="fa-solid fa-trophy"></i>
+
+                    <span>Personal Best</span>
+
+                    <strong>{{ snake_best }}</strong>
+
+                </div>
+
+                <div class="snake-stat-card snake-stat-played">
+
+                    <i class="fa-solid fa-gamepad"></i>
+
+                    <span>Games Played</span>
+
+                    <strong>{{ snake_games_played }}</strong>
+
+                </div>
+
+                <div class="snake-stat-card snake-stat-average">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <span>Average Score</span>
+
+                    <strong>{{ snake_average }}</strong>
 
                 </div>
 
@@ -251,9 +308,21 @@ Tink - My Scores
 
                             <td>
                                 {% if score.game == 'tictactoe' %}
+
                                 Tic-Tac-Toe
-                                {% else %}
+
+                                {% elif score.game == 'snake' %}
+
+                                Snake Sketch
+
+                                {% elif score.game == 'minesweeper' %}
+
                                 Minesweeper
+
+                                {% else %}
+
+                                {{ score.game | title }}
+
                                 {% endif %}
                             </td>
 
@@ -267,9 +336,13 @@ Tink - My Scores
 
                             <td>
                                 {% if score.local_created_at %}
-                                {{ score.local_created_at.strftime('%b %d, %Y') }}
+
+                                {{ score.local_created_at.strftime('%b %d, %Y %I:%M %p') }}
+
                                 {% else %}
+
                                 —
+
                                 {% endif %}
                             </td>
 

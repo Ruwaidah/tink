@@ -1,0 +1,426 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Tink - Snake Sketch
+{% endblock %}
+
+
+{% block styles %}
+
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/snake.css') }}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<main class="snake-page">
+
+    <div class="snake-page-heading">
+
+        <a href="{{ url_for('home') }}" class="snake-home-logo">
+            Tink
+        </a>
+
+        <h1>Snake Sketch</h1>
+
+        <p>Every move draws a new adventure.</p>
+
+    </div>
+
+
+    <div class="snake-workspace">
+
+        <section class="snake-container">
+
+            <!-- Game Counters -->
+
+            <div class="snake-hud">
+
+                <div class="snake-stat">
+
+                    <span>Length</span>
+
+                    <div class="snake-digital-counter">
+
+                        <strong id="lengthCounter">
+                            003
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="snake-stat">
+
+                    <span>Score</span>
+
+                    <div class="snake-digital-counter">
+
+                        <strong id="scoreCounter">
+                            000
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="snake-stat">
+
+                    <span>Best</span>
+
+                    <div class="snake-digital-counter">
+
+                        <strong id="bestCounter">
+                            000
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="snake-powerups">
+
+                <!-- Energy Combo -->
+
+                <div id="comboPanel" class="snake-combo-panel" data-level="1">
+
+                    <div class="snake-combo-header">
+
+                        <span id="comboLabel">
+                            <i class="fa-solid fa-bolt"></i>
+                            Energy Combo
+                        </span>
+
+                        <strong id="comboMultiplier">
+                            ×1
+                        </strong>
+
+                        <span id="comboTimer">
+                            0.0s
+                        </span>
+
+                    </div>
+
+                    <div class="snake-combo-track" aria-hidden="true">
+
+                        <div id="comboFill" class="snake-combo-fill">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div id="shieldPanel" class="snake-shield-panel" data-active="false">
+
+                    <div class="snake-shield-header">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <div class="snake-shield-info">
+
+                            <strong id="shieldLabel">
+                                Shield Inactive
+                            </strong>
+
+                            <small id="shieldDescription">
+                                Collect a green shield node
+                            </small>
+
+                        </div>
+
+                        <strong id="shieldTimer">
+                            0.0s
+                        </strong>
+
+                    </div>
+
+                    <div class="snake-shield-track">
+
+                        <div id="shieldFill" class="snake-shield-fill">
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            <!-- Game Status -->
+
+            <p id="statusReadout" class="snake-status" role="status">
+
+                Collect glowing nodes and grow your snake!
+
+            </p>
+
+
+            <!-- Canvas -->
+
+            <div id="canvasFrame" class="snake-canvas-frame">
+
+                <canvas id="snakeCanvas" width="440" height="440" aria-label="Snake Sketch game board">
+                </canvas>
+
+
+                <!-- Start Screen -->
+
+                <div id="startOverlay" class="snake-overlay">
+
+                    <div class="snake-overlay-card">
+
+                        <div class="snake-overlay-icon">
+
+                            <svg class="energy-serpent" viewBox="0 0 120 120" aria-hidden="true">
+
+                                <path class="serpent-glow" d="M89 30 A43 43 0 1 0 96 77" />
+
+                                <path class="serpent-body" d="M89 30 A43 43 0 1 0 96 77" />
+
+                                <path class="serpent-energy-trail" d="M89 30 A43 43 0 1 0 96 77" />
+
+                                <g transform="translate(93 78) rotate(-55)">
+
+                                    <ellipse rx="12" ry="8" fill="#7dd3fc" />
+
+                                    <g class="serpent-eyes" fill="#091017">
+
+                                        <circle cx="4" cy="-3.5" r="1.8" />
+
+                                        <circle cx="4" cy="3.5" r="1.8" />
+
+                                    </g>
+
+                                </g>
+
+                                <g class="serpent-energy-core">
+
+                                    <circle cx="60" cy="60" r="16" fill="#ffd740" opacity=".12" />
+
+                                    <circle cx="60" cy="60" r="10" fill="none" stroke="#ffd740" opacity=".6" />
+
+                                    <circle cx="60" cy="60" r="5" fill="#ffd740" />
+
+                                </g>
+
+                            </svg>
+
+                        </div>
+
+                        <h2>Ready to Sketch?</h2>
+
+                        <p>
+                            Collect energy nodes.
+                            Grow your snake.
+                            Don't cross your own path.
+                        </p>
+
+                        <button id="startBtn" type="button" class="snake-primary-btn">
+
+                            <i class="fa-solid fa-play"></i>
+
+                            Start Game
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Game Over Screen -->
+
+                <div id="boardOverlay" class="snake-overlay" hidden>
+
+                    <div class="snake-overlay-card">
+
+                        <div class="snake-overlay-icon">
+
+                            <svg class="broken-serpent" viewBox="0 0 120 120" aria-hidden="true">
+
+                                <!-- Broken snake body -->
+
+                                <g class="broken-serpent-body">
+
+                                    <path d="M89 30 A43 43 0 0 0 24 38" />
+
+                                    <path d="M17 53 A43 43 0 0 0 54 102" />
+
+                                    <path d="M72 101 Q87 95 96 77" />
+
+                                </g>
+
+
+                                <!-- Snake head -->
+
+                                <g transform="translate(94 77) rotate(-55)">
+
+                                    <ellipse rx="12" ry="8" fill="#ff7777" />
+
+                                    <path d="M1 -6 L6 -1 M6 -6 L1 -1
+                   M1 1 L6 6 M6 1 L1 6" stroke="#16222d" stroke-width="1.6" stroke-linecap="round" />
+
+                                </g>
+
+
+                                <!-- Damaged energy core -->
+
+                                <g class="broken-energy-core">
+
+                                    <circle cx="60" cy="60" r="17" fill="#ffd740" opacity=".08" />
+
+                                    <circle cx="60" cy="60" r="11" fill="none" stroke="#ff984b"
+                                        stroke-dasharray="6 5" />
+
+                                    <path d="M63 48 L53 62 H61
+                                        L57 73 L69 57 H61 Z" fill="#ffd740" />
+
+                                </g>
+
+
+                                <!-- Escaping energy sparks -->
+
+                                <g class="broken-energy-sparks">
+
+                                    <path d="M17 40 L7 35 M18 44 L5 46" />
+
+                                    <path d="M60 103 L55 115 M65 104 L71 115" />
+
+                                    <path d="M27 24 L22 14 M31 20 L35 10" />
+
+                                </g>
+
+                            </svg>
+
+                        </div>
+
+                        <h2 id="overlayTitle">
+                            Blueprint Halted!
+                        </h2>
+
+                        <p id="overlayReason">
+                            Your snake collided.
+                        </p>
+
+                        <div class="snake-final-score">
+
+                            <span>Final Score</span>
+
+                            <strong id="overlayScore">
+                                000
+                            </strong>
+
+                        </div>
+
+                        <p id="scoreSaveMessage" class="snake-save-message"
+                            data-authenticated="{{ 'true' if session.get('user_id') else 'false' }}">
+                        </p>
+
+                        <button id="overlayRestartBtn" type="button" class="snake-primary-btn">
+
+                            <i class="fa-solid fa-rotate-right"></i>
+
+                            Play Again
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Game Actions -->
+
+            <div class="snake-actions">
+
+                <button id="pauseBtn" type="button" class="snake-action-btn">
+
+                    <span id="pauseIcon">⏸</span>
+
+                    <span id="pauseLabel">Pause</span>
+
+                </button>
+
+
+                <button id="restartBtn" type="button" class="snake-action-btn">
+
+                    <i class="fa-solid fa-rotate-right"></i>
+
+                    Restart
+
+                </button>
+
+
+                <a href="{{ url_for('games') }}" class="snake-action-btn">
+
+                    <i class="fa-solid fa-gamepad"></i>
+
+                    Games
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Directional Controls -->
+
+        <aside class="snake-control-panel">
+
+            <span class="snake-control-title">
+                Direction Controls
+            </span>
+
+            <div class="snake-dpad">
+
+                <button type="button" class="snake-direction-btn up" data-dir="UP" aria-label="Move up">
+                    ↑
+                </button>
+
+                <button type="button" class="snake-direction-btn left" data-dir="LEFT" aria-label="Move left">
+                    ←
+                </button>
+
+                <button type="button" class="snake-direction-btn down" data-dir="DOWN" aria-label="Move down">
+                    ↓
+                </button>
+
+                <button type="button" class="snake-direction-btn right" data-dir="RIGHT" aria-label="Move right">
+                    →
+                </button>
+
+            </div>
+
+            <div class="snake-keyboard-guide">
+
+                <p>Arrow Keys / WASD</p>
+
+                <p>Space — Pause</p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/snake-audio.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/snake-effects.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/snake.js') }}"></script>
+
+{% endblock %}

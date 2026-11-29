@@ -352,6 +352,97 @@ body.paper-mode .leaderboard-panel>a {
 }
 
 
+/* Snake Sketch Leaderboard */
+
+.snake-leaderboard-title {
+    font-family: 'Caveat', cursive;
+    font-size: 2rem;
+    color: #34d399;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 24px;
+}
+
+.snake-leaderboard-subtitle {
+    color: #94a3b8;
+    margin-bottom: 16px;
+}
+
+.snake-leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    background: rgba(15, 25, 35, 0.85);
+    color: #e2f1ff;
+
+    border: 1px solid #34d399;
+}
+
+.snake-leaderboard-table th {
+    padding: 14px;
+
+    background: rgba(52, 211, 153, 0.12);
+
+    color: #6ee7b7;
+    text-align: left;
+}
+
+.snake-leaderboard-table td {
+    padding: 14px;
+
+    border-bottom: 1px dashed rgba(52, 211, 153, 0.2);
+}
+
+.snake-leaderboard-table tbody tr:hover {
+    background: rgba(52, 211, 153, 0.08);
+}
+
+.snake-rank-score {
+    font-family: 'VT323', monospace;
+    font-size: 1.8rem;
+    color: #34d399;
+
+    text-shadow: 0 0 8px rgba(52, 211, 153, 0.4);
+}
+
+.snake-leaderboard-table .rank-1 {
+    color: #ffd740;
+}
+
+.snake-leaderboard-table .rank-2 {
+    color: #cbd5e1;
+}
+
+.snake-leaderboard-table .rank-3 {
+    color: #cd7f32;
+}
+
+.snake-leaderboard-empty {
+    padding: 30px;
+    text-align: center;
+
+    border: 1px dashed #34d399;
+    border-radius: 12px;
+
+    color: #34d399;
+}
+
+.snake-leaderboard-empty i {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.snake-leaderboard-empty a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #34d399;
+    text-decoration: underline;
+}
+
+
 /* =========================================
    MOBILE
    ========================================= */

@@ -309,10 +309,14 @@ Tink
 
                 <!-- Title -->
                 <h3 class="text-2xl font-bold font-title text-emerald-700 flex items-center gap-2">
-                    <i class="fa-solid fa-staff-snake"></i> Snake Sketch
+                    <i class="fa-solid fa-staff-snake"></i>
+                    Snake Sketch
                 </h3>
-                <p class="text-sm font-hand text-slate-600 mt-1">Guide the sketchy line snake around the paper to
-                    gather ink dots.</p>
+
+                <p class="text-sm font-hand text-slate-600 mt-1">
+                    Collect glowing energy nodes and watch your snake
+                    evolve with every move.
+                </p>
 
                 <!-- Hand-Drawn Vector Micro Preview -->
                 <div class="my-4 p-3 bg-slate-50 rounded border border-dashed border-slate-300 flex justify-center">
@@ -334,14 +338,14 @@ Tink
             </div>
 
             <!-- Launch Action Button -->
-            <button disabled
-                class="w-full py-2.5 px-4 bg-slate-400 text-white font-bold sketch-border cursor-not-allowed">
-                Coming Soon
-            </button>
-            <!-- <button onclick="triggerCardAction('Snake Sketch')"
-                class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold sketch-border transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm">
-                <i class="fa-solid fa-gamepad"></i> Select Game
-            </button> -->
+            <a href="{{ url_for('snake.snake') }}"
+                class="w-full mt-auto py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-center transition-colors flex items-center justify-center gap-2">
+
+                <i class="fa-solid fa-staff-snake"></i>
+                Play Snake Sketch
+
+            </a>
+
         </div>
 
         <!-- Card 4: Link Match -->
@@ -389,10 +393,6 @@ Tink
                 class="w-full py-2.5 px-4 bg-slate-400 text-white font-bold sketch-border cursor-not-allowed">
                 Coming Soon
             </button>
-            <!-- <button onclick="triggerCardAction('Link Match')"
-                class="w-full py-2.5 px-4 bg-amber-600 hover:bg-amber-700 text-white font-bold sketch-border transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm">
-                <i class="fa-solid fa-brain"></i> Select Game
-            </button> -->
         </div>
 
     </div>

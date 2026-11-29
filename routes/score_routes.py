@@ -24,64 +24,49 @@ def save_score():
             'error': 'You must be logged in to save a score.'
         }), 401
 
-
     data = request.get_json() or {}
 
+    game = data.get('game', 'minesweeper')
 
-    game = data.get(
-        'game',
-        'minesweeper'
-    )
+    difficulty = data.get('difficulty')
 
-    difficulty = data.get(
-        'difficulty'
-    )
-
-    score_value = data.get(
-        'score'
-    )
+    score_value = data.get('score')
 
 
-    if game not in [
-        'minesweeper',
-        'tictactoe'
-    ]:
+    # Supported games and difficulty levels
+
+    valid_games = {
+        'minesweeper': ['easy', 'medium', 'hard'],
+        'tictactoe': ['single', 'two'],
+        'snake': ['classic']
+    }
+
+
+    # Validate game
+
+    if not isinstance(game, str) or game not in valid_games:
         return jsonify({
             'error': 'Invalid game.'
         }), 400
 
 
-    if game == 'minesweeper':
+    # Validate difficulty or game mode
 
-        if difficulty not in [
-            'easy',
-            'medium',
-            'hard'
-        ]:
-            return jsonify({
-                'error': 'Invalid difficulty.'
-            }), 400
+    if difficulty not in valid_games[game]:
+        return jsonify({
+            'error': 'Invalid difficulty or game mode.'
+        }), 400
 
 
-    if game == 'tictactoe':
+    # Validate score
 
-        if difficulty not in [
-            'single',
-            'two'
-        ]:
-            return jsonify({
-                'error': 'Invalid game mode.'
-            }), 400
-
-
-    if not isinstance(
-        score_value,
-        int
-    ):
+    if type(score_value) is not int or score_value < 0:
         return jsonify({
             'error': 'Invalid score.'
         }), 400
 
+
+    # Create score record
 
     score = Score(
         user_id=session['user_id'],
@@ -103,9 +88,9 @@ def save_score():
         'score': score_value
     }), 201
 
-
 @score_bp.route('/scores')
 def scores():
+
     if 'user_id' not in session:
         return redirect(url_for('auth.login'))
 
@@ -115,22 +100,27 @@ def scores():
         Score.created_at.desc()
     ).all()
 
+    # Minesweeper statistics
+
     easy_scores = [
         score.score
         for score in user_scores
-        if score.difficulty == 'easy'
+        if score.game == 'minesweeper'
+        and score.difficulty == 'easy'
     ]
 
     medium_scores = [
         score.score
         for score in user_scores
-        if score.difficulty == 'medium'
+        if score.game == 'minesweeper'
+        and score.difficulty == 'medium'
     ]
 
     hard_scores = [
         score.score
         for score in user_scores
-        if score.difficulty == 'hard'
+        if score.game == 'minesweeper'
+        and score.difficulty == 'hard'
     ]
 
     best_scores = {
@@ -139,10 +129,13 @@ def scores():
         'hard': max(hard_scores) if hard_scores else None
     }
 
+
+    # Tic-Tac-Toe statistics
+
     tictactoe_scores = [
-    score
-    for score in user_scores
-    if score.game == 'tictactoe'
+        score
+        for score in user_scores
+        if score.game == 'tictactoe'
     ]
 
     tictactoe_wins = sum(
@@ -150,17 +143,45 @@ def scores():
         for score in tictactoe_scores
     )
 
+
+    # Snake Sketch statistics
+
+    snake_scores = [
+        score.score
+        for score in user_scores
+        if score.game == 'snake'
+        and score.difficulty == 'classic'
+    ]
+
+    snake_best = (
+        max(snake_scores)
+        if snake_scores else 0
+    )
+
+    snake_games_played = len(snake_scores)
+
+    snake_average = (
+        round(sum(snake_scores) / len(snake_scores), 1)
+        if snake_scores else 0
+    )
+
+
+    # Render My Scores page
+
     return render_template(
         'scores.html',
         scores=user_scores,
         best_scores=best_scores,
-        tictactoe_wins=tictactoe_wins
+        tictactoe_wins=tictactoe_wins,
+        snake_best=snake_best,
+        snake_games_played=snake_games_played,
+        snake_average=snake_average
     )
 
 @score_bp.route('/leaderboard')
 def leaderboard():
 
-    def get_top_scores(difficulty):
+    def get_top_scores(difficulty, game='minesweeper'):
 
         results = (
             db.session.query(Score, User)
@@ -169,6 +190,7 @@ def leaderboard():
                 Score.user_id == User.id
             )
             .filter(
+                Score.game == game,
                 Score.difficulty == difficulty
             )
             .order_by(
@@ -202,7 +224,6 @@ def leaderboard():
 
         return top_scores
 
-
     easy_scores = get_top_scores(
         'easy'
     )
@@ -213,6 +234,11 @@ def leaderboard():
 
     hard_scores = get_top_scores(
         'hard'
+    )
+
+    snake_scores = get_top_scores(
+    'classic',
+    'snake'
     )
 
     tictactoe_scores = (
@@ -244,5 +270,6 @@ def leaderboard():
         easy_scores=easy_scores,
         medium_scores=medium_scores,
         hard_scores=hard_scores,
-        tictactoe_scores=tictactoe_scores
+        tictactoe_scores=tictactoe_scores,
+        snake_scores=snake_scores
     )
