@@ -1,734 +1,291 @@
-/* =========================================
-   TINK SCORES
-   ========================================= */
-
+/* Tink — shared score dashboard */
 .scores-page {
     width: 100%;
-
-    min-height:
-        calc(100vh - 150px);
-
+    min-height: calc(100vh - 150px);
     display: flex;
     justify-content: center;
     align-items: flex-start;
-
-    padding:
-        42px 20px 70px;
+    padding: 42px 20px 70px;
+    box-sizing: border-box;
 }
-
 
 .scores-panel {
+    --panel-bg: rgba(15, 30, 48, 0.95);
+    --card-bg: #101923;
+    --text: #e2f1ff;
+    --muted: #a9b9cb;
+    --line: #34465a;
+    --subtle: rgba(255, 255, 255, 0.06);
+    --gold: #ffd740;
+    --blue: #40c4ff;
+    --green: #34d399;
+    --red: #fb7185;
+    --number-glow: 0 0 12px var(--stat-color);
+
     width: 100%;
     max-width: 760px;
-
-    padding:
-        28px 30px;
-
-    background:
-        rgba(15, 30, 48, 0.95);
-
-    border:
-        3px solid rgba(226, 241, 255, 0.9);
-
-    border-radius:
-        10px 24px 10px 22px;
-
-    box-shadow:
-        0 16px 45px rgba(0, 0, 0, 0.35);
-
-    color: #e2f1ff;
+    min-width: 0;
+    padding: 28px 30px;
+    box-sizing: border-box;
+    background: var(--panel-bg);
+    border: 3px solid rgba(226, 241, 255, 0.9);
+    border-radius: 10px 24px 10px 22px;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.35);
+    color: var(--text);
+    font-family: 'Patrick Hand', cursive;
 }
 
-
-/* =========================================
-   HEADING
-   ========================================= */
-
+/* Header */
 .scores-heading {
     display: flex;
     align-items: center;
-
     gap: 14px;
-
     margin-bottom: 28px;
 }
-
 
 .scores-heading-icon {
     width: 54px;
     height: 54px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
+    flex: 0 0 54px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--gold);
     border-radius: 50%;
-
-    border:
-        2px solid #fbbf24;
-
-    background:
-        rgba(251, 191, 36, 0.12);
-
-    color: #fbbf24;
-
+    background: var(--subtle);
+    color: var(--gold);
     font-size: 1.25rem;
 }
 
-
 .scores-heading h1 {
     margin: 0;
-
-    font-family:
-        "Caveat",
-        cursive;
-
-    font-size: 2.5rem;
-
-    color: #ffffff;
+    font: bold 2.5rem/1.1 'Caveat', cursive;
+    color: var(--text);
 }
-
 
 .scores-heading p {
+    margin: 3px 0 0;
+    color: var(--muted);
+}
+
+/* Game headings and shared cards */
+.scores-panel .game-section[hidden] {
+    display: none !important;
+}
+
+.score-summary {
+    padding: 18px 0 22px;
+    border-bottom: 1px dashed var(--line);
+}
+
+.scores-panel .section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 14px;
+    color: var(--game-color, var(--gold));
+}
+
+.scores-panel .section-title h2 {
     margin: 0;
-
-    font-family:
-        "Patrick Hand",
-        cursive;
-
-    color:
-        rgba(226, 241, 255, 0.68);
+    font: bold 1.65rem/1.2 'Caveat', cursive;
 }
 
-
-/* =========================================
-   SECTION TITLES
-   ========================================= */
-
-.section-title {
-    display: flex;
-    align-items: center;
-
-    gap: 8px;
-
-    margin-bottom: 14px;
-
-    color: #fbbf24;
-}
-
-
-.section-title h2 {
-    margin: 0;
-
-    font-family:
-        "Architects Daughter",
-        cursive;
-
-    font-size: 1.2rem;
-}
-
-
-/* =========================================
-   BEST SCORES
-   ========================================= */
-
-.best-score-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap: 12px;
-
-    margin-bottom: 32px;
-}
-
-
-.best-score-card {
-    min-height: 150px;
-
-    padding: 18px 12px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    border:
-        1px dashed rgba(226, 241, 255, 0.35);
-
-    border-radius:
-        7px 17px 8px 16px;
-
-    background:
-        rgba(255, 255, 255, 0.06);
-
-    text-align: center;
-}
-
-
-.difficulty-icon {
-    width: 36px;
-    height: 36px;
-
-    margin-bottom: 5px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-
-    background:
-        rgba(255, 255, 255, 0.08);
-}
-
-
-.best-score-card.easy .difficulty-icon {
-    color: #69f0ae;
-}
-
-
-.best-score-card.medium .difficulty-icon {
-    color: #40c4ff;
-}
-
-
-.best-score-card.hard .difficulty-icon {
-    color: #ff5252;
-}
-
-
-.difficulty-name {
-    font-family:
-        "Patrick Hand",
-        cursive;
-
-    font-size: 1rem;
-
-    opacity: 0.8;
-}
-
-
-.best-score-card strong {
-    margin-top: 4px;
-
-    font-family:
-        "Caveat",
-        cursive;
-
-    font-size: 2.3rem;
-
-    color: #ffffff;
-}
-
-
-.best-score-card .no-score {
-    opacity: 0.45;
-}
-
-
-.score-label {
-    font-family:
-        "Patrick Hand",
-        cursive;
-
-    font-size: 0.82rem;
-
-    opacity: 0.55;
-}
-
-
-/* =========================================
-   HISTORY
-   ========================================= */
-
-.score-history-section {
-    padding-top: 24px;
-
-    border-top:
-        1px dashed rgba(226, 241, 255, 0.25);
-}
-
-
-.score-table-wrapper {
-    width: 100%;
-
-    overflow-x: auto;
-
-    border:
-        1px solid rgba(226, 241, 255, 0.18);
-
-    border-radius: 8px;
-}
-
-
-.score-table {
-    width: 100%;
-
-    border-collapse: collapse;
-
-    font-family:
-        "Patrick Hand",
-        cursive;
-}
-
-
-.score-table th {
-    padding: 10px 14px;
-
-    text-align: left;
-
-    background:
-        rgba(255, 255, 255, 0.08);
-
-    color:
-        rgba(226, 241, 255, 0.7);
-
-    font-size: 0.85rem;
-}
-
-
-.score-table td {
-    padding: 11px 14px;
-
-    border-top:
-        1px solid rgba(226, 241, 255, 0.1);
-}
-
-
-.score-number {
-    font-family:
-        "Caveat",
-        cursive;
-
-    font-size: 1.4rem;
-
-    font-weight: bold;
-
-    color: #fbbf24;
-}
-
-
-/* =========================================
-   DIFFICULTY PILLS
-   ========================================= */
-
-.difficulty-pill {
-    display: inline-block;
-
-    min-width: 65px;
-
-    padding: 3px 8px;
-
-    border-radius: 20px;
-
-    text-align: center;
-
-    font-size: 0.82rem;
-}
-
-
-.difficulty-pill.easy {
-    color: #69f0ae;
-
-    background:
-        rgba(105, 240, 174, 0.1);
-}
-
-
-.difficulty-pill.medium {
-    color: #40c4ff;
-
-    background:
-        rgba(64, 196, 255, 0.1);
-}
-
-
-.difficulty-pill.hard {
-    color: #ff8a80;
-
-    background:
-        rgba(255, 82, 82, 0.1);
-}
-
-
-/* =========================================
-   EMPTY STATE
-   ========================================= */
-
-.empty-scores {
-    padding: 34px 20px;
-
-    text-align: center;
-
-    border:
-        1px dashed rgba(226, 241, 255, 0.28);
-
-    border-radius: 10px;
-
-    background:
-        rgba(255, 255, 255, 0.04);
-}
-
-
-.empty-scores>i {
-    margin-bottom: 10px;
-
-    color: #fbbf24;
-
-    font-size: 2rem;
-}
-
-
-.empty-scores h3 {
-    margin: 0;
-
-    font-family:
-        "Architects Daughter",
-        cursive;
-
-    font-size: 1.15rem;
-}
-
-
-.empty-scores p {
-    margin:
-        6px 0 16px;
-
-    font-family:
-        "Patrick Hand",
-        cursive;
-
-    opacity: 0.65;
-}
-
-
-.play-btn {
-    display: inline-flex;
-    align-items: center;
-
-    gap: 7px;
-
-    padding:
-        8px 14px;
-
-    border-radius:
-        6px 13px 7px 12px;
-
-    background: #f43f5e;
-
-    color: #ffffff;
-
-    text-decoration: none;
-
-    font-family:
-        "Patrick Hand",
-        cursive;
-
-    transition:
-        transform 0.15s,
-        background 0.2s;
-}
-
-
-.play-btn:hover {
-    background: #e11d48;
-
-    transform:
-        translateY(-1px);
-}
-
-
-/* =========================================
-   BOTTOM ACTIONS
-   ========================================= */
-
-.scores-actions {
-    margin-top: 22px;
-
-    display: flex;
-    justify-content: center;
-
-    gap: 12px;
-}
-
-
-.scores-link {
-    padding:
-        7px 11px;
-
-    display: inline-flex;
-    align-items: center;
-
-    gap: 6px;
-
-    border:
-        1px solid rgba(226, 241, 255, 0.35);
-
-    border-radius: 7px;
-
-    background:
-        rgba(255, 255, 255, 0.05);
-
-    color: #e2f1ff;
-
-    text-decoration: none;
-
-    font-family:
-        "Patrick Hand",
-        cursive;
-}
-
-
-.scores-link:hover {
-    background:
-        rgba(255, 255, 255, 0.12);
-}
-
-
-/* =========================================
-   PAPER MODE
-   ========================================= */
-
-body.paper-mode .scores-panel {
-    background:
-        rgba(255, 255, 255, 0.95);
-
-    border-color: #334155;
-
-    color: #334155;
-
-    box-shadow:
-        0 16px 40px rgba(15, 23, 42, 0.12);
-}
-
-
-body.paper-mode .scores-heading h1 {
-    color: #1e293b;
-}
-
-
-body.paper-mode .scores-heading p {
-    color: #64748b;
-}
-
-
-body.paper-mode .best-score-card {
-    background:
-        rgba(248, 250, 252, 0.9);
-
-    border-color: #cbd5e1;
-}
-
-
-body.paper-mode .best-score-card strong {
-    color: #1e293b;
-}
-
-
-body.paper-mode .score-history-section {
-    border-color: #cbd5e1;
-}
-
-
-body.paper-mode .score-table-wrapper {
-    border-color: #cbd5e1;
-}
-
-
-body.paper-mode .score-table th {
-    background: #f1f5f9;
-
-    color: #475569;
-}
-
-
-body.paper-mode .score-table td {
-    border-color: #e2e8f0;
-}
-
-
-body.paper-mode .empty-scores {
-    background:
-        rgba(248, 250, 252, 0.85);
-
-    border-color: #cbd5e1;
-}
-
-
-body.paper-mode .scores-link {
-    color: #334155;
-
-    border-color: #94a3b8;
-
-    background: #ffffff;
-}
-
-
-/* =========================================
-   MOBILE
-   ========================================= */
-
-@media (max-width: 650px) {
-
-    .scores-page {
-        padding:
-            28px 12px 50px;
-    }
-
-
-    .scores-panel {
-        padding:
-            22px 16px;
-    }
-
-
-    .best-score-grid {
-        grid-template-columns: 1fr;
-    }
-
-
-    .best-score-card {
-        min-height: 110px;
-    }
-
-
-    .scores-actions {
-        flex-wrap: wrap;
-    }
-}
-
-
-/* Tic-Tac-Toe Summary */
-
-.tictactoe-score-summary {
-    margin-top: 30px;
-    padding-top: 24px;
-    padding-bottom: 24px;
-
-    border-top: 1px dashed rgba(226, 241, 255, 0.2);
-}
-
-.tictactoe-stats-grid {
+.game-minesweeper { --game-color: var(--red); }
+.game-tictactoe { --game-color: var(--blue); }
+.game-snake { --game-color: var(--green); }
+
+.score-stats-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
 }
 
-.tictactoe-wins .difficulty-icon {
-    color: #fbbf24;
-}
-
-.tictactoe-wins strong {
-    color: #fbbf24;
-}
-
-body.paper-mode .tictactoe-score-summary {
-    border-color: rgba(51, 65, 85, 0.2);
-}
-
-body.paper-mode .tictactoe-wins .difficulty-icon,
-body.paper-mode .tictactoe-wins strong {
-    color: #d97706;
-}
-
-@media (max-width: 600px) {
-    .tictactoe-stats-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* Snake Sketch Statistics */
-
-.snake-stats-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    font-family: 'Caveat', cursive;
-    font-size: 2rem;
-
-    color: #34d399;
-
-    margin: 24px 0 16px;
-}
-
-.snake-stats-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-
-    gap: 16px;
-}
-
-.snake-stat-card {
-    --stat-color: #34d399;
-
+.score-stat-card {
+    --stat-color: var(--green);
+    min-width: 0;
+    min-height: 152px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
-    gap: 10px;
-
-    padding: 24px 12px;
-
-    background: rgba(15, 25, 35, 0.85);
-
+    gap: 7px;
+    padding: 18px 10px;
+    background: var(--card-bg);
     border: 1px solid var(--stat-color);
     border-radius: 12px;
-
-    box-shadow: 0 0 15px rgba(52, 211, 153, 0.08);
-
-    transition: transform 0.25s,
-        box-shadow 0.25s;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.snake-stat-card:hover {
-    transform: translateY(-4px);
+.stat-green { --stat-color: var(--green); }
+.stat-blue { --stat-color: var(--blue); }
+.stat-red { --stat-color: var(--red); }
+.stat-gold { --stat-color: var(--gold); }
 
-    box-shadow: 0 0 18px rgba(52, 211, 153, 0.2);
+.score-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
 }
 
-.snake-stat-card i {
-    font-size: 1.6rem;
+.score-stat-card > i {
+    font-size: 1.55rem;
     color: var(--stat-color);
+    margin-bottom: 4px;
 }
 
-.snake-stat-card span {
+.stat-label { font-size: 1rem; color: var(--text); }
+
+.stat-value {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font: bold clamp(1.9rem, 4vw, 2.8rem)/1.1 'VT323', monospace;
+    color: var(--stat-color);
+    text-shadow: var(--number-glow);
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-value.no-score {
+    color: var(--muted);
+    text-shadow: none;
+}
+
+.stat-note { font-size: 0.8rem; color: var(--muted); }
+
+/* Score history */
+.score-history-section { padding-top: 24px; }
+
+.score-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.score-table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
     font-family: 'Patrick Hand', cursive;
-    color: #cbd5e1;
-    font-size: 1rem;
+    text-align: left;
 }
 
-.snake-stat-card strong {
-    font-family: 'VT323', monospace;
-    font-size: 3rem;
-
-    color: var(--stat-color);
-
-    text-shadow: 0 0 12px var(--stat-color);
+.score-table th {
+    padding: 12px 14px;
+    background: var(--subtle);
+    color: var(--muted);
+    font-size: 0.9rem;
 }
 
-.snake-stat-best {
-    --stat-color: #ffd740;
+.score-table td {
+    padding: 11px 14px;
+    border-top: 1px solid var(--line);
 }
 
-.snake-stat-played {
-    --stat-color: #40c4ff;
+.score-table tr[data-game-section]:hover { background: var(--subtle); }
+
+.score-game-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--game-color, var(--text));
+    white-space: nowrap;
 }
 
-.snake-stat-average {
-    --stat-color: #34d399;
+.score-number {
+    color: var(--gold);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 550px) {
+.score-date { white-space: nowrap; color: var(--muted); font-size: 0.9rem; }
 
-    .snake-stats-grid {
-        grid-template-columns: 1fr;
-    }
+.difficulty-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: var(--subtle);
+    color: var(--text);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
 
+.difficulty-pill.easy, .difficulty-pill.classic { color: var(--green); }
+.difficulty-pill.medium, .difficulty-pill.single, .difficulty-pill.two { color: var(--blue); }
+.difficulty-pill.hard { color: var(--red); }
+
+/* The shared tab script toggles the hidden attribute on history rows.
+   Show this message only when no history rows match the selected tab. */
+#filtered-empty-row { display: none; }
+.score-table tbody:not(:has(tr[data-game-section]:not([hidden]))) #filtered-empty-row {
+    display: table-row;
+}
+#filtered-empty-message { padding: 24px 14px; text-align: center; color: var(--muted); }
+
+/* Empty state and navigation */
+.empty-scores {
+    padding: 34px 20px;
+    text-align: center;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    background: var(--subtle);
+}
+
+.empty-scores > i { margin-bottom: 10px; color: var(--gold); font-size: 2rem; }
+.empty-scores h3 { margin: 0; font: bold 1.35rem 'Caveat', cursive; }
+.empty-scores p { margin: 8px 0 16px; color: var(--muted); }
+
+.play-btn, .scores-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: 'Patrick Hand', cursive;
+}
+
+.play-btn { background: #be123c; color: #fff; }
+.play-btn:hover { background: #9f1239; }
+
+.scores-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.scores-link { border: 1px solid var(--line); background: var(--subtle); color: var(--text); }
+.scores-link:hover { border-color: var(--blue); }
+.scores-panel a:focus-visible, .scores-panel button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* Paper Grid mode — darker accents maintain contrast on white. */
+body.paper-mode .scores-panel {
+    --panel-bg: rgba(255, 255, 255, 0.97);
+    --card-bg: #f8fafc;
+    --text: #1e293b;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --subtle: #eaf0f6;
+    --gold: #92400e;
+    --blue: #0369a1;
+    --green: #047857;
+    --red: #be123c;
+    --number-glow: none;
+    border-color: #334155;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* Responsive layout */
+@media (max-width: 650px) {
+    .scores-page { padding: 28px 12px 50px; }
+    .scores-panel { padding: 22px 16px; }
+    .score-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 420px) {
+    .score-stats-grid { grid-template-columns: 1fr; }
+    .score-stat-card { min-height: 120px; padding: 14px 10px; }
+    .scores-panel .section-title h2 { font-size: 1.45rem; }
+    .scores-heading h1 { font-size: 2.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .score-stat-card { transition: none; }
+    .score-stat-card:hover { transform: none; }
 }

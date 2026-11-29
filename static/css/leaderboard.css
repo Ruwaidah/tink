@@ -1,467 +1,260 @@
-/* =========================================
-   TINK LEADERBOARD
-   ========================================= */
-
+/* Tink — shared leaderboard */
 .leaderboard-page {
     width: 100%;
-
-    min-height:
-        calc(100vh - 150px);
-
+    min-height: calc(100vh - 150px);
     display: flex;
     justify-content: center;
     align-items: flex-start;
-
-    padding:
-        42px 20px 70px;
+    padding: 42px 20px 70px;
+    box-sizing: border-box;
 }
-
 
 .leaderboard-panel {
+    --panel-bg: rgba(15, 30, 48, 0.95);
+    --card-bg: #101923;
+    --text: #e2f1ff;
+    --muted: #a9b9cb;
+    --line: #34465a;
+    --subtle: rgba(255, 255, 255, 0.06);
+    --gold: #ffd740;
+    --silver: #cbd5e1;
+    --bronze: #e6a56c;
+    --blue: #40c4ff;
+    --green: #34d399;
+    --red: #fb7185;
     width: 100%;
     max-width: 760px;
-
-    padding:
-        28px 30px;
-
-    background:
-        rgba(15, 30, 48, 0.95);
-
-    border:
-        3px solid rgba(226, 241, 255, 0.9);
-
-    border-radius:
-        10px 24px 10px 22px;
-
-    box-shadow:
-        0 16px 45px rgba(0, 0, 0, 0.35);
-
-    color: #e2f1ff;
+    min-width: 0;
+    padding: 28px 30px;
+    box-sizing: border-box;
+    background: var(--panel-bg);
+    border: 3px solid rgba(226, 241, 255, 0.9);
+    border-radius: 10px 24px 10px 22px;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.35);
+    color: var(--text);
+    font-family: 'Patrick Hand', cursive;
 }
 
-
-/* =========================================
-   MAIN TITLE
-   ========================================= */
-
-.leaderboard-panel>h1 {
-    margin:
-        0 0 26px;
-
+/* Header */
+.leaderboard-heading {
     text-align: center;
-
-    font-family:
-        "Caveat",
-        cursive;
-
-    font-size: 2.7rem;
-
-    color: #ffffff;
+    margin-bottom: 24px;
 }
 
-
-.leaderboard-panel>h1::before {
-    content: "🏆";
-
-    display: block;
-
-    margin-bottom: 5px;
-
-    font-size: 2rem;
+.leaderboard-heading-icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 10px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background: var(--subtle);
+    color: var(--gold);
+    font-size: 1.5rem;
 }
 
-
-/* =========================================
-   DIFFICULTIES
-   ========================================= */
-
-.leaderboard-panel h2 {
-    margin:
-        22px 0 10px;
-
-    padding-bottom: 7px;
-
-    border-bottom:
-        1px dashed rgba(226, 241, 255, 0.3);
-
-    font-family:
-        "Architects Daughter",
-        cursive;
-
-    font-size: 1.25rem;
-
-    color: #fbbf24;
+.leaderboard-heading h1 {
+    margin: 0;
+    font: bold 2.5rem/1.1 'Caveat', cursive;
+    color: var(--text);
 }
 
-
-.leaderboard-panel h2:nth-of-type(1)::before {
-    content: "🌱 ";
-}
-
-
-.leaderboard-panel h2:nth-of-type(2)::before {
-    content: "🧩 ";
-}
-
-
-.leaderboard-panel h2:nth-of-type(3)::before {
-    content: "💣 ";
-}
-
-
-/* =========================================
-   EMPTY STATE
-   ========================================= */
-
-.leaderboard-panel p {
-    margin:
-        8px 0 18px;
-
-    padding: 18px;
-
-    border:
-        1px dashed rgba(226, 241, 255, 0.25);
-
-    border-radius: 8px;
-
-    background:
-        rgba(255, 255, 255, 0.04);
-
-    text-align: center;
-
-    font-family:
-        "Patrick Hand",
-        cursive;
-
-    color:
-        rgba(226, 241, 255, 0.7);
-}
-
-
-/* =========================================
-   LIST RESULTS
-   ========================================= */
-
-.leaderboard-panel ol,
-.leaderboard-panel ul {
-    margin:
-        0 0 20px;
-
-    padding: 0;
-
-    list-style: none;
-}
-
-
-.leaderboard-panel li {
-    margin-bottom: 7px;
-
-    padding:
-        10px 14px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    border:
-        1px solid rgba(226, 241, 255, 0.15);
-
-    border-radius:
-        6px 13px 7px 12px;
-
-    background:
-        rgba(255, 255, 255, 0.05);
-
-    font-family:
-        "Patrick Hand",
-        cursive;
-}
-
-
-.leaderboard-panel li:nth-child(1) {
-    border-color:
-        rgba(251, 191, 36, 0.6);
-}
-
-
-.leaderboard-panel li:nth-child(2) {
-    border-color:
-        rgba(203, 213, 225, 0.5);
-}
-
-
-.leaderboard-panel li:nth-child(3) {
-    border-color:
-        rgba(217, 119, 6, 0.5);
-}
-
-
-/* =========================================
-   TABLE SUPPORT
-   ========================================= */
-
-.leaderboard-panel table {
-    width: 100%;
-
-    margin-bottom: 22px;
-
-    border-collapse: collapse;
-
-    font-family:
-        "Patrick Hand",
-        cursive;
-
-    border:
-        1px solid rgba(226, 241, 255, 0.18);
-
-    border-radius: 8px;
-
-    overflow: hidden;
-}
-
-
-.leaderboard-panel th {
-    padding:
-        9px 13px;
-
-    text-align: left;
-
-    background:
-        rgba(255, 255, 255, 0.08);
-
-    color:
-        rgba(226, 241, 255, 0.7);
-}
-
-
-.leaderboard-panel td {
-    padding:
-        10px 13px;
-
-    border-top:
-        1px solid rgba(226, 241, 255, 0.1);
-}
-
-
-/* =========================================
-   LINKS
-   ========================================= */
-
-.leaderboard-panel>a {
-    margin:
-        18px 5px 0;
-
-    padding:
-        7px 12px;
-
-    display: inline-flex;
-    align-items: center;
-
-    border:
-        1px solid rgba(226, 241, 255, 0.4);
-
-    border-radius: 7px;
-
-    background:
-        rgba(255, 255, 255, 0.05);
-
-    color: #e2f1ff;
-
-    text-decoration: none;
-
-    font-family:
-        "Patrick Hand",
-        cursive;
-
-    transition:
-        transform 0.15s,
-        background 0.2s;
-}
-
-
-.leaderboard-panel>a:hover {
-    background:
-        rgba(255, 255, 255, 0.12);
-
-    transform:
-        translateY(-1px);
-}
-
-
-/* =========================================
-   PAPER MODE
-   ========================================= */
-
-body.paper-mode .leaderboard-panel {
-    background:
-        rgba(255, 255, 255, 0.96);
-
-    border-color: #334155;
-
-    color: #334155;
-
-    box-shadow:
-        0 16px 40px rgba(15, 23, 42, 0.12);
-}
-
-
-body.paper-mode .leaderboard-panel>h1 {
-    color: #1e293b;
-}
-
-
-body.paper-mode .leaderboard-panel h2 {
-    border-color: #cbd5e1;
-}
-
-
-body.paper-mode .leaderboard-panel p {
-    background: #f8fafc;
-
-    border-color: #cbd5e1;
-
-    color: #64748b;
-}
-
-
-body.paper-mode .leaderboard-panel li {
-    background: #f8fafc;
-
-    border-color: #cbd5e1;
-}
-
-
-body.paper-mode .leaderboard-panel th {
-    background: #f1f5f9;
-
-    color: #475569;
-}
-
-
-body.paper-mode .leaderboard-panel td {
-    border-color: #e2e8f0;
-}
-
-
-body.paper-mode .leaderboard-panel>a {
-    color: #334155;
-
-    background: #ffffff;
-
-    border-color: #94a3b8;
-}
-
-
-/* Snake Sketch Leaderboard */
-
-.snake-leaderboard-title {
-    font-family: 'Caveat', cursive;
-    font-size: 2rem;
-    color: #34d399;
-
+.leaderboard-heading p { margin: 5px 0 0; color: var(--muted); }
+
+/* Shared game sections */
+.leaderboard-panel .game-section[hidden] { display: none !important; }
+.leaderboard-game { padding-top: 20px; }
+.ranking-block { --accent: var(--green); margin-bottom: 22px; }
+.ranking-green { --accent: var(--green); }
+.ranking-blue { --accent: var(--blue); }
+.ranking-red { --accent: var(--red); }
+
+.ranking-heading {
     display: flex;
     align-items: center;
     gap: 10px;
-
-    margin-top: 24px;
+    margin-bottom: 12px;
+    color: var(--accent);
 }
 
-.snake-leaderboard-subtitle {
-    color: #94a3b8;
-    margin-bottom: 16px;
+.ranking-heading > i { font-size: 1.25rem; }
+.ranking-heading h2 { margin: 0; font: bold 1.65rem/1.2 'Caveat', cursive; }
+.ranking-heading p { margin: 3px 0 0; font-size: 0.85rem; color: var(--muted); }
+
+/* Ranking tables */
+.ranking-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--card-bg);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    box-sizing: border-box;
 }
 
-.snake-leaderboard-table {
+.ranking-table {
     width: 100%;
     border-collapse: collapse;
-
-    background: rgba(15, 25, 35, 0.85);
-    color: #e2f1ff;
-
-    border: 1px solid #34d399;
-}
-
-.snake-leaderboard-table th {
-    padding: 14px;
-
-    background: rgba(52, 211, 153, 0.12);
-
-    color: #6ee7b7;
+    table-layout: fixed;
+    font-family: 'Patrick Hand', cursive;
     text-align: left;
 }
 
-.snake-leaderboard-table td {
-    padding: 14px;
-
-    border-bottom: 1px dashed rgba(52, 211, 153, 0.2);
+.ranking-table th {
+    padding: 12px 14px;
+    background: var(--subtle);
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: bold;
 }
 
-.snake-leaderboard-table tbody tr:hover {
-    background: rgba(52, 211, 153, 0.08);
+.ranking-table td { padding: 12px 14px; border-top: 1px solid var(--line); }
+.ranking-table th:first-child { width: 25%; }
+.ranking-table th:last-child { width: 30%; }
+.ranking-table th:last-child, .ranking-table td:last-child { text-align: right; }
+.ranking-table tbody tr:hover { background: var(--subtle); }
+
+.rank-position {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
-.snake-rank-score {
-    font-family: 'VT323', monospace;
-    font-size: 1.8rem;
-    color: #34d399;
-
-    text-shadow: 0 0 8px rgba(52, 211, 153, 0.4);
+.rank-position.rank-1 { color: var(--gold); font-weight: bold; }
+.rank-position.rank-2 { color: var(--silver); font-weight: bold; }
+.rank-position.rank-3 { color: var(--bronze); font-weight: bold; }
+.rank-player { overflow-wrap: anywhere; }
+.rank-score {
+    font: bold 1.65rem/1.1 'VT323', monospace;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
 }
 
-.snake-leaderboard-table .rank-1 {
-    color: #ffd740;
+/* Compact, consistent empty states */
+.ranking-empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--subtle);
+    border: 1px dashed var(--line);
+    border-radius: 10px;
 }
 
-.snake-leaderboard-table .rank-2 {
-    color: #cbd5e1;
-}
-
-.snake-leaderboard-table .rank-3 {
-    color: #cd7f32;
-}
-
-.snake-leaderboard-empty {
-    padding: 30px;
-    text-align: center;
-
-    border: 1px dashed #34d399;
-    border-radius: 12px;
-
-    color: #34d399;
-}
-
-.snake-leaderboard-empty i {
-    font-size: 2rem;
-    margin-bottom: 12px;
-}
-
-.snake-leaderboard-empty a {
-    display: inline-block;
-    margin-top: 10px;
-    color: #34d399;
+.ranking-empty > i { color: var(--accent); font-size: 1.4rem; }
+.ranking-empty > div { flex: 1 1 135px; min-width: 0; }
+.ranking-empty strong { color: var(--text); }
+.ranking-empty p { margin: 3px 0 0; color: var(--muted); font-size: 0.85rem; }
+.ranking-play-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--accent);
     text-decoration: underline;
+    text-underline-offset: 3px;
+    font-size: 0.95rem;
+}
+
+/* Navigation */
+.leaderboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+}
+
+.leaderboard-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--subtle);
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'Patrick Hand', cursive;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.leaderboard-link:hover { border-color: var(--blue); transform: translateY(-1px); }
+.leaderboard-panel a:focus-visible, .leaderboard-panel button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* Paper Grid mode */
+body.paper-mode .leaderboard-panel {
+    --panel-bg: rgba(255, 255, 255, 0.97);
+    --card-bg: #f8fafc;
+    --text: #1e293b;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --subtle: #eaf0f6;
+    --gold: #92400e;
+    --silver: #475569;
+    --bronze: #9a3412;
+    --blue: #0369a1;
+    --green: #047857;
+    --red: #be123c;
+    border-color: #334155;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+}
+
+.ranking-heading h2 {
+    font-weight: 500;
+}
+
+.ranking-table th {
+    font-weight: 400;
+}
+
+.rank-player {
+    font-weight: 400;
+}
+
+.ranking-empty strong {
+    font-weight: 400;
+}
+
+/* Lighter Leaderboard Typography */
+
+.ranking-heading h2,
+.ranking-table th,
+.rank-player,
+.ranking-empty strong,
+.rank-score,
+.rank-position,
+.rank-position.rank-1,
+.rank-position.rank-2,
+.rank-position.rank-3 {
+    font-weight: 400;
 }
 
 
-/* =========================================
-   MOBILE
-   ========================================= */
-
+/* Responsive layout */
 @media (max-width: 650px) {
+    .leaderboard-page { padding: 28px 12px 50px; }
+    .leaderboard-panel { padding: 22px 16px; }
+    .ranking-table th, .ranking-table td { padding: 10px; }
+}
 
-    .leaderboard-page {
-        padding:
-            28px 12px 50px;
-    }
+@media (max-width: 420px) {
+    .leaderboard-heading h1 { font-size: 2.1rem; }
+    .ranking-heading h2 { font-size: 1.4rem; }
+    .ranking-table th, .ranking-table td { padding: 9px 7px; }
+    .ranking-table th:first-child { width: 27%; }
+    .rank-position { gap: 4px; }
+    .rank-score { font-size: 1.4rem; }
+    .ranking-empty { padding: 12px; }
+}
 
-
-    .leaderboard-panel {
-        padding:
-            22px 16px;
-    }
-
-
-    .leaderboard-panel>h1 {
-        font-size: 2.3rem;
-    }
+@media (prefers-reduced-motion: reduce) {
+    .leaderboard-link { transition: none; }
+    .leaderboard-link:hover { transform: none; }
 }

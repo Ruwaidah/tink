@@ -1,201 +1,108 @@
 {% extends 'base.html' %}
 
-{% block title %}
-Leaderboard | Tink
-{% endblock %}
+{% block title %}Leaderboard | Tink{% endblock %}
 
 {% block styles %}
-
 <link rel="stylesheet" href="{{ url_for('static', filename='css/leaderboard.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/game-tabs.css') }}">
 {% endblock %}
 
 {% block content %}
-
 <main class="leaderboard-page">
-
     <section class="leaderboard-panel">
+        <header class="leaderboard-heading">
+            <div class="leaderboard-heading-icon">
+                <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+            </div>
+            <h1>Leaderboard</h1>
+            <p>The Tink Workshop Champions</p>
+        </header>
 
-        <h1>Leaderboard</h1>
         <div class="game-tabs">
-
-            <button type="button" class="game-tab active" data-game-tab="all" aria-pressed="true">
-                All Games
-            </button>
-
-            <button type="button" class="game-tab" data-game-tab="minesweeper" aria-pressed="false">
-                💣 Minesweeper
-            </button>
-
-            <button type="button" class="game-tab" data-game-tab="tictactoe" aria-pressed="false">
-                ❌ Tic-Tac-Toe
-            </button>
-
+            <button type="button" class="game-tab active" data-game-tab="all" aria-pressed="true">All Games</button>
+            <button type="button" class="game-tab" data-game-tab="minesweeper" aria-pressed="false">💣 Minesweeper</button>
+            <button type="button" class="game-tab" data-game-tab="tictactoe" aria-pressed="false">❌ Tic-Tac-Toe</button>
             <button type="button" class="game-tab" data-game-tab="snake" aria-pressed="false">
-
-                <i class="fa-solid fa-staff-snake"></i>
-                Snake Sketch
-
+                <i class="fa-solid fa-staff-snake" aria-hidden="true"></i> Snake Sketch
             </button>
-
-        </div>
-        <div class="game-section" data-game-section="minesweeper">
-
-            <h2>💣 Minesweeper — Easy</h2>
-
-            {% for score, user in easy_scores %}
-            <p>
-                {{ loop.index }}.
-                {{ user.username }}
-                -
-                {{ score.score }}
-            </p>
-            {% else %}
-            <p>No scores yet.</p>
-            {% endfor %}
-
-
-            <h2>💣 Minesweeper — Medium</h2>
-
-            {% for score, user in medium_scores %}
-            <p>
-                {{ loop.index }}.
-                {{ user.username }}
-                -
-                {{ score.score }}
-            </p>
-            {% else %}
-            <p>No scores yet.</p>
-            {% endfor %}
-
-
-            <h2>💣 Minesweeper — Hard</h2>
-
-            {% for score, user in hard_scores %}
-            <p>
-                {{ loop.index }}.
-                {{ user.username }}
-                -
-                {{ score.score }}
-            </p>
-            {% else %}
-            <p>No scores yet.</p>
-            {% endfor %}
-
         </div>
 
-        <div class="game-section" data-game-section="tictactoe">
-
-            <h2>❌ Tic-Tac-Toe</h2>
-
-            {% for user, wins in tictactoe_scores %}
-            <p>
-                {{ loop.index }}.
-                {{ user.username }}
-                -
-                {{ wins }} wins
-            </p>
-            {% else %}
-            <p>No Tic-Tac-Toe scores yet.</p>
-            {% endfor %}
-        </div>
-
-        <!-- Snake Sketch Leaderboard -->
-
-        <section class="game-section" data-game-section="snake">
-
-            <h2 class="snake-leaderboard-title">
-
-                <i class="fa-solid fa-staff-snake"></i>
-
-                Snake Sketch Champions
-
-            </h2>
-
-            <p class="snake-leaderboard-subtitle">
-                Classic Mode — Top 10 Players
-            </p>
-
-            {% if snake_scores %}
-
-            <table class="snake-leaderboard-table">
-
-                <thead>
-
-                    <tr>
-                        <th>Rank</th>
-                        <th>Player</th>
-                        <th>Best Score</th>
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    {% for score, user in snake_scores %}
-
-                    <tr>
-
-                        <td>
-
-                            {% if loop.index <= 3 %} <i class="fa-solid fa-trophy rank-{{ loop.index }}"></i>
-
-                                {% else %}
-
-                                #{{ loop.index }}
-
-                                {% endif %}
-
-                        </td>
-
-                        <td>{{ user.username }}</td>
-
-                        <td class="snake-rank-score">
-                            {{ score.score }}
-                        </td>
-
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
-            {% else %}
-
-            <div class="snake-leaderboard-empty">
-
-                <i class="fa-solid fa-trophy"></i>
-
-                <p>No Snake Sketch scores yet.</p>
-
-                <a href="{{ url_for('snake.snake') }}">
-                    Be the first champion!
-                </a>
-
+        {# Shared ranking table: score rows contain (Score, User), win rows contain (User, wins). #}
+        {% macro ranking_table(rows, heading, icon, accent, subtitle, play_url, wins_mode=false) %}
+        <div class="ranking-block ranking-{{ accent }}">
+            <div class="ranking-heading">
+                <i class="fa-solid {{ icon }}" aria-hidden="true"></i>
+                <div>
+                    <h2>{{ heading }}</h2>
+                    <p>{{ subtitle }}</p>
+                </div>
             </div>
 
+            {% if rows %}
+            <div class="ranking-table-wrapper">
+                <table class="ranking-table" aria-label="{{ heading }} rankings">
+                    <thead>
+                        <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">Player</th>
+                            <th scope="col">{{ 'Total Wins' if wins_mode else 'Best Score' }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for first, second in rows %}
+                        {% set player = first if wins_mode else second %}
+                        {% set value = second if wins_mode else first.score %}
+                        <tr>
+                            <td>
+                                <span class="rank-position rank-{{ loop.index }}">
+                                    {% if loop.index <= 3 %}
+                                    <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                                    {% endif %}
+                                    #{{ loop.index }}
+                                </span>
+                            </td>
+                            <td class="rank-player">{{ player.username }}</td>
+                            <td class="rank-score">{{ value }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="ranking-empty">
+                <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                <div>
+                    <strong>No scores yet.</strong>
+                    <p>Be the first to make your mark!</p>
+                </div>
+                <a href="{{ play_url }}" class="ranking-play-link">Play now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
             {% endif %}
+        </div>
+        {% endmacro %}
 
+        <section class="game-section leaderboard-game" data-game-section="minesweeper" aria-label="Minesweeper rankings">
+            {{ ranking_table(easy_scores, 'Minesweeper — Easy', 'fa-seedling', 'green', 'Top 10 players · Best score', url_for('games')) }}
+            {{ ranking_table(medium_scores, 'Minesweeper — Medium', 'fa-puzzle-piece', 'blue', 'Top 10 players · Best score', url_for('games')) }}
+            {{ ranking_table(hard_scores, 'Minesweeper — Hard', 'fa-bomb', 'red', 'Top 10 players · Best score', url_for('games')) }}
         </section>
 
-        <a href="{{ url_for('home') }}">
-            Home
-        </a>
+        <section class="game-section leaderboard-game" data-game-section="tictactoe" aria-label="Tic-Tac-Toe rankings">
+            {{ ranking_table(tictactoe_scores, 'Tic-Tac-Toe', 'fa-hashtag', 'blue', 'Top 10 players · Total wins', url_for('games'), true) }}
+        </section>
 
-        <a href="{{ url_for('games') }}">
-            Play Games
-        </a>
+        <section class="game-section leaderboard-game" data-game-section="snake" aria-label="Snake Sketch rankings">
+            {{ ranking_table(snake_scores, 'Snake Sketch Champions', 'fa-staff-snake', 'green', 'Classic mode · Top 10 players', url_for('snake.snake')) }}
+        </section>
 
+        <nav class="leaderboard-actions" aria-label="Leaderboard navigation">
+            <a href="{{ url_for('home') }}" class="leaderboard-link"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a>
+            <a href="{{ url_for('games') }}" class="leaderboard-link"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Play Games</a>
+        </nav>
     </section>
-
 </main>
-
-{% block scripts %}
-
-<script src="{{ url_for('static', filename='js/game-tabs.js') }}"></script>
-
 {% endblock %}
 
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/game-tabs.js') }}"></script>
 {% endblock %}
