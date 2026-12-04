@@ -1,0 +1,428 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Tink - Link Match
+{% endblock %}
+
+{% block styles %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/link-match.css') }}">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+
+{% endblock %}
+
+
+{% block content %}
+
+<main class="link-match-page">
+
+    <!-- Page Heading -->
+
+    <div class="link-match-heading">
+
+        <a href="{{ url_for('home') }}" class="link-match-home-logo">
+            Tink
+        </a>
+
+        <h1>Link Match</h1>
+
+        <p>Flip. Remember. Connect.</p>
+
+    </div>
+
+
+    <div class="link-match-workspace">
+
+        <section class="link-match-container">
+
+            <!-- Difficulty Controls -->
+
+            <div class="link-difficulty-controls">
+
+                <button type="button" class="link-difficulty-btn active" data-difficulty="easy" aria-pressed="true">
+                    Easy
+                </button>
+
+                <button type="button" class="link-difficulty-btn" data-difficulty="medium" aria-pressed="false">
+                    Medium
+                </button>
+
+                <button type="button" class="link-difficulty-btn" data-difficulty="hard" aria-pressed="false">
+                    Hard
+                </button>
+
+            </div>
+
+
+            <!-- Digital Scoreboard -->
+
+            <div class="link-match-hud">
+
+                <div class="link-stat">
+
+                    <span>Moves</span>
+
+                    <strong id="movesCounter">
+                        000
+                    </strong>
+
+                </div>
+
+                <div class="link-stat">
+
+                    <span>Matches</span>
+
+                    <strong id="matchesCounter">
+                        0/8
+                    </strong>
+
+                </div>
+
+                <div class="link-stat">
+
+                    <span>Score</span>
+
+                    <strong id="scoreCounter">
+                        000
+                    </strong>
+
+                </div>
+
+                <div class="link-stat">
+
+                    <span>Time</span>
+
+                    <strong id="timeCounter">
+                        00:00
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Combo Indicator -->
+
+            <div id="linkComboPanel" class="link-combo-panel" hidden>
+
+                <i class="fa-solid fa-bolt"></i>
+
+                <span>Match Combo</span>
+
+                <strong id="comboCounter">
+                    ×1
+                </strong>
+
+            </div>
+
+
+            <!-- Game Status -->
+
+            <p id="linkStatus" class="link-status" role="status">
+
+                Get ready to shuffle your blueprint deck!
+
+            </p>
+
+
+            <!-- Game Board and Animation Stage -->
+
+            <div id="linkBoardFrame" class="link-board-frame">
+
+
+                <!-- Cards will be created here -->
+
+                <div id="linkBoard" class="link-board" aria-label="Link Match game board">
+
+                </div>
+
+
+                <!-- Matching Connections -->
+
+                <svg id="connectionLayer" class="link-connection-layer" aria-hidden="true">
+                </svg>
+
+
+                <!-- Particle Effects -->
+
+                <canvas id="linkEffectsCanvas" class="link-effects-canvas" aria-hidden="true">
+                </canvas>
+
+
+                <!-- Start Screen -->
+
+                <div id="linkStartOverlay" class="link-overlay">
+
+                    <div class="link-overlay-card">
+
+                        <div class="link-deck-emblem" aria-hidden="true">
+
+                            <div class="link-emblem-card">
+
+                                <i class="fa-solid fa-gear"></i>
+
+                            </div>
+
+                            <div class="link-emblem-card">
+
+                                <i class="fa-solid fa-bolt"></i>
+
+                            </div>
+
+                            <div class="link-emblem-card">
+
+                                <i class="fa-solid fa-gem"></i>
+
+                            </div>
+
+                        </div>
+
+                        <h2>Ready to Connect?</h2>
+
+                        <p>
+                            Shuffle the deck, discover matching
+                            symbols, and create perfect connections.
+                        </p>
+
+                        <button id="linkStartBtn" type="button" class="link-primary-btn">
+
+                            <i class="fa-solid fa-shuffle"></i>
+
+                            Shuffle &amp; Start
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Pause Screen -->
+
+                <div id="linkPauseOverlay" class="link-overlay" hidden>
+
+                    <div class="link-overlay-card">
+
+                        <i class="fa-solid fa-circle-pause
+                            link-overlay-icon"></i>
+
+                        <h2>Blueprint Paused</h2>
+
+                        <p>Your connections are waiting.</p>
+
+                        <button id="linkResumeBtn" type="button" class="link-primary-btn">
+
+                            <i class="fa-solid fa-play"></i>
+
+                            Resume
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Victory Screen -->
+
+                <div id="linkVictoryOverlay" class="link-overlay" hidden>
+
+                    <div class="link-overlay-card">
+
+                        <i class="fa-solid fa-trophy
+                            link-victory-icon"></i>
+
+                        <h2>Blueprint Complete!</h2>
+
+                        <p>Every connection has been discovered.</p>
+
+
+                        <div class="link-final-score">
+
+                            <span>Final Score</span>
+
+                            <strong id="finalScore">
+                                000
+                            </strong>
+
+                        </div>
+
+                        <div class="link-score-breakdown">
+
+                            <div class="link-bonus-row">
+                                <span>Match Points</span>
+                                <strong id="finalMatchPoints">+0</strong>
+                            </div>
+
+                            <div class="link-bonus-row">
+                                <span>Efficiency Bonus</span>
+                                <strong id="finalEfficiencyBonus">+0</strong>
+                            </div>
+
+                            <div class="link-bonus-row">
+                                <span>Time Bonus</span>
+                                <strong id="finalTimeBonus">+0</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="link-victory-stats">
+
+                            <div>
+
+                                <span>Total Moves</span>
+
+                                <strong id="finalMoves">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>Time</span>
+
+                                <strong id="finalTime">
+                                    00:00
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <p id="scoreSaveMessage"
+                            data-authenticated="{{ 'true' if session.get('user_id') else 'false' }}">
+                        </p>
+
+                        <button id="linkPlayAgainBtn" type="button" class="link-primary-btn">
+
+                            <i class="fa-solid fa-shuffle"></i>
+
+                            Shuffle Again
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Game Actions -->
+
+            <div class="link-match-actions">
+
+                <button id="linkPauseBtn" type="button" class="link-action-btn" disabled>
+
+                    <i class="fa-solid fa-pause" id="linkPauseIcon"></i>
+
+                    <span id="linkPauseLabel">
+                        Pause
+                    </span>
+
+                </button>
+
+
+                <button id="linkRestartBtn" type="button" class="link-action-btn" disabled>
+
+                    <i class="fa-solid fa-rotate-right"></i>
+
+                    Restart
+
+                </button>
+
+
+                <a href="{{ url_for('games') }}" class="link-action-btn">
+
+                    <i class="fa-solid fa-gamepad"></i>
+
+                    Games
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Instructions -->
+
+        <aside class="link-instructions">
+
+            <h2>
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+                How to Play
+
+            </h2>
+
+            <div class="link-instruction-item">
+
+                <i class="fa-solid fa-shuffle"></i>
+
+                <p>Shuffle the blueprint deck.</p>
+
+            </div>
+
+            <div class="link-instruction-item">
+
+                <i class="fa-solid fa-layer-group"></i>
+
+                <p>Flip two cards to discover their symbols.</p>
+
+            </div>
+
+            <div class="link-instruction-item">
+
+                <i class="fa-solid fa-link"></i>
+
+                <p>Connect matching symbols.</p>
+
+            </div>
+
+            <div class="link-instruction-item">
+
+                <i class="fa-solid fa-bolt"></i>
+
+                <p>Find consecutive matches to earn combos.</p>
+
+            </div>
+
+            <div class="link-instruction-item">
+
+                <i class="fa-solid fa-trophy"></i>
+
+                <p>Complete every pair to win!</p>
+
+            </div>
+
+            <div class="link-keyboard-guide">
+
+                <kbd>Space</kbd>
+
+                Pause / Resume
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/link-match-audio.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/link-match-effects.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/link-match.js') }}"></script>
+
+{% endblock %}

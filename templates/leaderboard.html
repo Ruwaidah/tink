@@ -20,10 +20,15 @@
 
         <div class="game-tabs">
             <button type="button" class="game-tab active" data-game-tab="all" aria-pressed="true">All Games</button>
-            <button type="button" class="game-tab" data-game-tab="minesweeper" aria-pressed="false">💣 Minesweeper</button>
+            <button type="button" class="game-tab" data-game-tab="minesweeper" aria-pressed="false">💣
+                Minesweeper</button>
             <button type="button" class="game-tab" data-game-tab="tictactoe" aria-pressed="false">❌ Tic-Tac-Toe</button>
             <button type="button" class="game-tab" data-game-tab="snake" aria-pressed="false">
                 <i class="fa-solid fa-staff-snake" aria-hidden="true"></i> Snake Sketch
+            </button>
+            <button type="button" class="game-tab" data-game-tab="link_match" aria-pressed="false">
+                <i class="fa-solid fa-link" aria-hidden="true"></i>
+                Link Match
             </button>
         </div>
 
@@ -55,10 +60,9 @@
                         <tr>
                             <td>
                                 <span class="rank-position rank-{{ loop.index }}">
-                                    {% if loop.index <= 3 %}
-                                    <i class="fa-solid fa-trophy" aria-hidden="true"></i>
-                                    {% endif %}
-                                    #{{ loop.index }}
+                                    {% if loop.index <= 3 %} <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                                        {% endif %}
+                                        #{{ loop.index }}
                                 </span>
                             </td>
                             <td class="rank-player">{{ player.username }}</td>
@@ -75,29 +79,71 @@
                     <strong>No scores yet.</strong>
                     <p>Be the first to make your mark!</p>
                 </div>
-                <a href="{{ play_url }}" class="ranking-play-link">Play now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <a href="{{ play_url }}" class="ranking-play-link">Play now <i class="fa-solid fa-arrow-right"
+                        aria-hidden="true"></i></a>
             </div>
             {% endif %}
         </div>
         {% endmacro %}
 
-        <section class="game-section leaderboard-game" data-game-section="minesweeper" aria-label="Minesweeper rankings">
-            {{ ranking_table(easy_scores, 'Minesweeper — Easy', 'fa-seedling', 'green', 'Top 10 players · Best score', url_for('games')) }}
-            {{ ranking_table(medium_scores, 'Minesweeper — Medium', 'fa-puzzle-piece', 'blue', 'Top 10 players · Best score', url_for('games')) }}
-            {{ ranking_table(hard_scores, 'Minesweeper — Hard', 'fa-bomb', 'red', 'Top 10 players · Best score', url_for('games')) }}
+        <section class="game-section leaderboard-game" data-game-section="minesweeper"
+            aria-label="Minesweeper rankings">
+            {{ ranking_table(easy_scores, 'Minesweeper — Easy', 'fa-seedling', 'green', 'Top 10 players · Best score',
+            url_for('games')) }}
+            {{ ranking_table(medium_scores, 'Minesweeper — Medium', 'fa-puzzle-piece', 'blue', 'Top 10 players · Best
+            score', url_for('games')) }}
+            {{ ranking_table(hard_scores, 'Minesweeper — Hard', 'fa-bomb', 'red', 'Top 10 players · Best score',
+            url_for('games')) }}
         </section>
 
         <section class="game-section leaderboard-game" data-game-section="tictactoe" aria-label="Tic-Tac-Toe rankings">
-            {{ ranking_table(tictactoe_scores, 'Tic-Tac-Toe', 'fa-hashtag', 'blue', 'Top 10 players · Total wins', url_for('games'), true) }}
+            {{ ranking_table(tictactoe_scores, 'Tic-Tac-Toe', 'fa-hashtag', 'blue', 'Top 10 players · Total wins',
+            url_for('games'), true) }}
         </section>
 
         <section class="game-section leaderboard-game" data-game-section="snake" aria-label="Snake Sketch rankings">
-            {{ ranking_table(snake_scores, 'Snake Sketch Champions', 'fa-staff-snake', 'green', 'Classic mode · Top 10 players', url_for('snake.snake')) }}
+            {{ ranking_table(snake_scores, 'Snake Sketch Champions', 'fa-staff-snake', 'green', 'Classic mode · Top 10
+            players', url_for('snake.snake')) }}
+        </section>
+
+        <!-- Link Match Leaderboard -->
+
+        <section class="game-section leaderboard-game" data-game-section="link_match" aria-label="Link Match rankings">
+
+            {{ ranking_table(
+            link_match_easy_scores,
+            'Link Match — Easy',
+            'fa-seedling',
+            'green',
+            'Top 10 players · Best score',
+            url_for('link_match.link_match')
+            ) }}
+
+            {{ ranking_table(
+            link_match_medium_scores,
+            'Link Match — Medium',
+            'fa-puzzle-piece',
+            'blue',
+            'Top 10 players · Best score',
+            url_for('link_match.link_match')
+            ) }}
+
+            {{ ranking_table(
+            link_match_hard_scores,
+            'Link Match — Hard',
+            'fa-fire',
+            'red',
+            'Top 10 players · Best score',
+            url_for('link_match.link_match')
+            ) }}
+
         </section>
 
         <nav class="leaderboard-actions" aria-label="Leaderboard navigation">
-            <a href="{{ url_for('home') }}" class="leaderboard-link"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a>
-            <a href="{{ url_for('games') }}" class="leaderboard-link"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Play Games</a>
+            <a href="{{ url_for('home') }}" class="leaderboard-link"><i class="fa-solid fa-house"
+                    aria-hidden="true"></i> Home</a>
+            <a href="{{ url_for('games') }}" class="leaderboard-link"><i class="fa-solid fa-gamepad"
+                    aria-hidden="true"></i> Play Games</a>
         </nav>
     </section>
 </main>

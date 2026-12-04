@@ -14,7 +14,6 @@ class TinkAudio {
             savedSound !== 'off';
     }
 
-
     init() {
 
         if (!this.ctx) {
@@ -31,12 +30,10 @@ class TinkAudio {
                 new AudioContext();
         }
 
-
         if (this.ctx.state === 'suspended') {
             this.ctx.resume();
         }
     }
-
 
     playTink(
         frequency = 1200,
@@ -110,6 +107,50 @@ class TinkAudio {
             'triangle'
         );
     }
+
+  playTabSwitch() {
+
+    if (!this.enabled) return;
+
+    this.init();
+
+    if (!this.ctx) return;
+
+    const ctx = this.ctx;
+    const start = ctx.currentTime;
+
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = 'sine';
+
+    oscillator.frequency.setValueAtTime(
+        580,
+        start
+    );
+
+    gain.gain.setValueAtTime(
+        0.001,
+        start
+    );
+
+    gain.gain.linearRampToValueAtTime(
+        0.008,
+        start + 0.035
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        start + 0.12
+    );
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start(start);
+    oscillator.stop(start + 0.12);
+
+}
 
 
     playPop() {

@@ -57,6 +57,11 @@ Tink - My Scores
 
             </button>
 
+            <button type="button" class="game-tab" data-game-tab="link_match" aria-pressed="false">
+                <i class="fa-solid fa-link" aria-hidden="true"></i>
+                Link Match
+            </button>
+
         </div>
 
         <!-- Shared statistics cards -->
@@ -64,7 +69,8 @@ Tink - My Scores
         <div class="score-stat-card stat-{{ color }}">
             <i class="fa-solid {{ icon }}" aria-hidden="true"></i>
             <span class="stat-label">{{ label }}</span>
-            <strong class="stat-value{% if value is none %} no-score{% endif %}">{{ value if value is not none else '—' }}</strong>
+            <strong class="stat-value{% if value is none %} no-score{% endif %}">{{ value if value is not none else '—'
+                }}</strong>
             <span class="stat-note">{{ note }}</span>
         </div>
         {% endmacro %}
@@ -75,9 +81,12 @@ Tink - My Scores
                 <h2>Minesweeper Best Scores</h2>
             </div>
             <div class="score-stats-grid">
-                {{ stat_card('green', 'fa-seedling', 'Easy', best_scores.easy, 'Points' if best_scores.easy is not none else 'No score yet') }}
-                {{ stat_card('blue', 'fa-puzzle-piece', 'Medium', best_scores.medium, 'Points' if best_scores.medium is not none else 'No score yet') }}
-                {{ stat_card('red', 'fa-bomb', 'Hard', best_scores.hard, 'Points' if best_scores.hard is not none else 'No score yet') }}
+                {{ stat_card('green', 'fa-seedling', 'Easy', best_scores.easy, 'Points' if best_scores.easy is not none
+                else 'No score yet') }}
+                {{ stat_card('blue', 'fa-puzzle-piece', 'Medium', best_scores.medium, 'Points' if best_scores.medium is
+                not none else 'No score yet') }}
+                {{ stat_card('red', 'fa-bomb', 'Hard', best_scores.hard, 'Points' if best_scores.hard is not none else
+                'No score yet') }}
             </div>
         </section>
 
@@ -101,6 +110,71 @@ Tink - My Scores
                 {{ stat_card('blue', 'fa-gamepad', 'Games Played', snake_games_played, 'Recorded rounds') }}
                 {{ stat_card('green', 'fa-chart-line', 'Average Score', snake_average, 'Points per round') }}
             </div>
+        </section>
+
+        <!-- Link Match Statistics -->
+
+        <section class="score-summary game-section" data-game-section="link_match">
+
+            <div class="section-title game-link_match">
+
+                <i class="fa-solid fa-link" aria-hidden="true"></i>
+
+                <h2>Link Match Best Scores</h2>
+
+            </div>
+
+            <div class="score-stats-grid">
+
+                {{ stat_card(
+                'green',
+                'fa-seedling',
+                'Easy',
+                link_match_best.easy,
+                'Points' if link_match_best.easy is not none
+                else 'No score yet'
+                ) }}
+
+                {{ stat_card(
+                'blue',
+                'fa-puzzle-piece',
+                'Medium',
+                link_match_best.medium,
+                'Points' if link_match_best.medium is not none
+                else 'No score yet'
+                ) }}
+
+                {{ stat_card(
+                'red',
+                'fa-fire',
+                'Hard',
+                link_match_best.hard,
+                'Points' if link_match_best.hard is not none
+                else 'No score yet'
+                ) }}
+
+            </div>
+
+            <div class="score-stats-grid link-match-extra-stats">
+
+                {{ stat_card(
+                'blue',
+                'fa-gamepad',
+                'Completed Games',
+                link_match_games_played,
+                'Completed blueprints'
+                ) }}
+
+                {{ stat_card(
+                'gold',
+                'fa-chart-line',
+                'Average Score',
+                link_match_average,
+                'Points per game'
+                ) }}
+
+            </div>
+
         </section>
 
         <!-- Score History -->
@@ -134,12 +208,12 @@ Tink - My Scores
 
                     </thead>
 
-
                     <tbody>
                         {% set games = {
-                            'minesweeper': ('Minesweeper', 'fa-bomb'),
-                            'tictactoe': ('Tic-Tac-Toe', 'fa-hashtag'),
-                            'snake': ('Snake Sketch', 'fa-staff-snake')
+                        'minesweeper': ('Minesweeper', 'fa-bomb'),
+                        'tictactoe': ('Tic-Tac-Toe', 'fa-hashtag'),
+                        'snake': ('Snake Sketch', 'fa-staff-snake'),
+                        'link_match': ('Link Match', 'fa-link')
                         } %}
                         {% for score in scores %}
                         {% set game_info = games.get(score.game, (score.game | title, 'fa-gamepad')) %}
@@ -150,7 +224,8 @@ Tink - My Scores
                                     {{ game_info[0] }}
                                 </span>
                             </td>
-                            <td><span class="difficulty-pill {{ score.difficulty }}">{{ score.difficulty | capitalize }}</span></td>
+                            <td><span class="difficulty-pill {{ score.difficulty }}">{{ score.difficulty | capitalize
+                                    }}</span></td>
                             <td class="score-number">{{ score.score }}</td>
                             <td class="score-date">
                                 {% if score.local_created_at %}

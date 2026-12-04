@@ -36,9 +36,10 @@ def save_score():
     # Supported games and difficulty levels
 
     valid_games = {
-        'minesweeper': ['easy', 'medium', 'hard'],
-        'tictactoe': ['single', 'two'],
-        'snake': ['classic']
+    'minesweeper': ['easy', 'medium', 'hard'],
+    'tictactoe': ['single', 'two'],
+    'snake': ['classic'],
+    'link_match': ['easy', 'medium', 'hard']
     }
 
 
@@ -65,6 +66,18 @@ def save_score():
             'error': 'Invalid score.'
         }), 400
 
+    if game == 'link_match':
+
+        maximum_scores = {
+            'easy': 700,
+            'medium': 1080,
+            'hard': 1650
+        }
+
+        if score_value > maximum_scores[difficulty]:
+            return jsonify({
+                'error': 'Invalid Link Match score.'
+            }), 400
 
     # Create score record
 
@@ -165,6 +178,41 @@ def scores():
         if snake_scores else 0
     )
 
+        # Link Match statistics
+
+    link_match_results = [
+        result for result in user_scores
+        if result.game == 'link_match'
+    ]
+
+    link_match_best = {}
+
+    for difficulty in ['easy', 'medium', 'hard']:
+
+        difficulty_scores = [
+            result.score
+            for result in link_match_results
+            if result.difficulty == difficulty
+        ]
+
+        link_match_best[difficulty] = max(
+            difficulty_scores,
+            default=None
+        )
+
+
+    link_match_games_played = len(link_match_results)
+
+    link_match_average = (
+        round(
+            sum(result.score for result in link_match_results)
+            / link_match_games_played,
+            1
+        )
+        if link_match_games_played > 0
+        else 0
+    )
+
 
     # Render My Scores page
 
@@ -175,7 +223,10 @@ def scores():
         tictactoe_wins=tictactoe_wins,
         snake_best=snake_best,
         snake_games_played=snake_games_played,
-        snake_average=snake_average
+        snake_average=snake_average,
+        link_match_best=link_match_best,
+        link_match_games_played=link_match_games_played,
+        link_match_average=link_match_average,
     )
 
 @score_bp.route('/leaderboard')
@@ -265,11 +316,29 @@ def leaderboard():
         .all()
     )
 
+    link_match_easy_scores = get_top_scores(
+    'easy',
+    'link_match'
+    )
+
+    link_match_medium_scores = get_top_scores(
+        'medium',
+        'link_match'
+    )
+
+    link_match_hard_scores = get_top_scores(
+        'hard',
+        'link_match'
+    )
+
     return render_template(
         'leaderboard.html',
         easy_scores=easy_scores,
         medium_scores=medium_scores,
         hard_scores=hard_scores,
         tictactoe_scores=tictactoe_scores,
-        snake_scores=snake_scores
+        snake_scores=snake_scores,
+        link_match_easy_scores=link_match_easy_scores,
+        link_match_medium_scores=link_match_medium_scores,
+        link_match_hard_scores=link_match_hard_scores,
     )

@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             if (window.sound) {
-                window.sound.playClick();
+                window.sound?.playTabSwitch();
             }
 
         });

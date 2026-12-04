@@ -154,36 +154,36 @@
  /* =========================================
    WORKSHOP TOOLBAR (Top Header Bar)
    ========================================= */
-/* =========================================
+ /* =========================================
    FIXED WORKSHOP TOOLBAR LAYOUT
    ========================================= */
 
-.workshop-toolbar {
-    width: 100%;
-    max-width: 100%;
-    background: rgba(13, 22, 32, 0.85);
-    border-bottom: 2px dashed rgba(226, 241, 255, 0.25);
-    padding: 12px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-sizing: border-box;
-}
+ .workshop-toolbar {
+     width: 100%;
+     max-width: 100%;
+     background: rgba(13, 22, 32, 0.85);
+     border-bottom: 2px dashed rgba(226, 241, 255, 0.25);
+     padding: 12px 30px;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     position: sticky;
+     top: 0;
+     z-index: 1000;
+     box-sizing: border-box;
+ }
 
-.workshop-toolbar .tool-group {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
+ .workshop-toolbar .tool-group {
+     display: flex;
+     align-items: center;
+     gap: 14px;
+ }
 
-.workshop-toolbar .spec-group {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
+ .workshop-toolbar .spec-group {
+     display: flex;
+     align-items: center;
+     gap: 16px;
+ }
 
  /* Toolbar Logo Style */
  .toolbar-logo {
@@ -274,4 +274,104 @@
 
  .tinks-badge:hover {
      transform: scale(1.05) rotate(1deg);
+ }
+
+
+
+ /* =========================================
+   RESPONSIVE WORKSHOP TOOLBAR
+   ========================================= */
+
+ @media (max-width: 768px) {
+
+     html,
+     body {
+         width: 100%;
+         max-width: 100%;
+         margin: 0;
+         box-sizing: border-box;
+     }
+
+     .workshop-toolbar {
+         width: 100%;
+         padding: 8px 10px;
+         gap: 8px;
+     }
+
+     .workshop-toolbar .tool-group {
+         gap: 8px;
+         min-width: 0;
+     }
+
+     .workshop-toolbar .spec-group {
+         gap: 0;
+         flex-shrink: 0;
+     }
+
+     .blueprint-spec-tag {
+         display: none;
+     }
+
+     .toolbar-logo {
+         font-size: 1.15rem;
+         padding-right: 0;
+         margin-right: 0;
+         border-right: none;
+         white-space: nowrap;
+     }
+
+     .blueprint-tool-btn {
+         min-height: 44px;
+         padding: 6px 8px;
+         font-size: 0.85rem;
+         gap: 4px;
+         white-space: nowrap;
+         justify-content: center;
+     }
+
+     .tinks-badge {
+         padding: 5px 9px;
+         font-size: 0.9rem;
+         white-space: nowrap;
+         flex-shrink: 0;
+     }
+ }
+
+
+ /* Smaller Phones */
+
+ @media (max-width: 380px) {
+
+     .workshop-toolbar {
+         display: grid;
+         grid-template-columns: 1fr 1fr;
+         gap: 8px;
+     }
+
+     .workshop-toolbar .tool-group,
+     .workshop-toolbar .spec-group {
+         display: contents;
+     }
+
+     .toolbar-logo {
+         grid-column: 1;
+         grid-row: 1;
+     }
+
+     .tinks-badge {
+         grid-column: 2;
+         grid-row: 1;
+         justify-self: end;
+     }
+
+     #grid-toggle-btn {
+         grid-column: 1;
+         grid-row: 2;
+     }
+
+     #sound-toggle-btn {
+         grid-column: 2;
+         grid-row: 2;
+     }
+
  }
